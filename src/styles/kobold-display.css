@@ -1,0 +1,7 @@
+@font-face {
+  font-family: 'KoBOLD Display';
+  src: url('/fonts/kobold/KoBOLDDisplay-v2-Regular.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}

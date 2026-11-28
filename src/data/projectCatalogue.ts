@@ -6,7 +6,7 @@ export interface CatalogueProject {
   action: string;
   image: string;
   cover: 'social' | 'birds' | 'codex' | 'memory';
-  typeface: 'atkinson' | 'plex' | 'cinzel' | 'fell' | 'mono';
+  typeface: 'atkinson' | 'plex' | 'cinzel' | 'fell' | 'mono' | 'kobold';
   about?: string;
   source?: string;
   pubDate?: string;
@@ -33,7 +33,7 @@ export const projectCatalogue: CatalogueProject[] = [
     description: 'Sync a Kobo with your home ebook library over Tailscale.',
     href: '/projects/kobold', action: 'Read about KoBOLD',
     image: '/images/projects/kobold/kobold-thumbnail.webp',
-    cover: 'social', typeface: 'atkinson',
+    cover: 'social', typeface: 'kobold',
     source: 'https://github.com/Marzogh/KoBOLD',
   },
   {
