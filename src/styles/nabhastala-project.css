@@ -1,0 +1,56 @@
+.project-shell:has(.nabhastala-features) .project-panel-header__actions .project-panel-header__primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.project-shell:has(.nabhastala-features) .project-panel-header__actions .project-panel-header__primary:hover {
+  border-color: var(--text);
+  background: var(--text);
+  color: var(--paper);
+}
+
+.project-shell:has(.nabhastala-features) .project-panel-header figcaption {
+  color: var(--text-2);
+}
+
+.nabhastala-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
+  grid-template-areas: 'image copy';
+  align-items: center;
+  gap: clamp(var(--space-4), 3vw, var(--space-6));
+  padding-block: var(--space-5);
+}
+
+.nabhastala-feature + .nabhastala-feature {
+  border-top: 1px solid var(--border);
+}
+
+.nabhastala-feature--reverse {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr);
+  grid-template-areas: 'copy image';
+}
+
+.nabhastala-feature__copy { grid-area: copy; }
+.nabhastala-feature > figure { grid-area: image; }
+
+.nabhastala-feature__copy h3 { margin-top: 0; }
+.nabhastala-feature__copy p:last-child { margin-bottom: 0; }
+
+.nabhastala-source-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (max-width: 640px) {
+  .nabhastala-feature,
+  .nabhastala-feature--reverse {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'copy' 'image';
+  }
+}

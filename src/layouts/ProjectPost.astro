@@ -30,6 +30,7 @@ const {
   demo,
   demoLabel,
   image,
+  imageAlt = '',
   imageCredit,
   titleLockup,
   imagePresentation = 'default',
@@ -134,7 +135,7 @@ const meta = [
                 imagePresentation === 'portrait' && 'project-panel-header__media--portrait',
                 imageCredit && 'project-panel-header__media--credited',
               ]}>
-                <img src={image} alt="" loading="eager" decoding="async" />
+                <img src={image} alt={imageAlt} loading="eager" decoding="async" />
                 {imageCredit ? <figcaption>{imageCredit}</figcaption> : null}
               </figure>
             ) : null}
@@ -168,7 +169,7 @@ const meta = [
 
             {image && articleStyle !== 'editorial' ? (
               <figure class="project-hero">
-                <img src={image} alt="" loading="eager" decoding="async" />
+                <img src={image} alt={imageAlt} loading="eager" decoding="async" />
                 {imageCredit ? <figcaption>{imageCredit}</figcaption> : null}
               </figure>
             ) : null}
