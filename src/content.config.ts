@@ -39,6 +39,7 @@ const projects = defineCollection({
       title: z.string(),
       description: z.string(),
       author: z.string().optional(),
+      titleWordmark: z.string().min(1).optional(),
       articleStyle: z.enum(['default', 'editorial']).default('default'),
       pubDate: z.coerce.date().optional(),
       updatedDate: z.coerce.date().optional(),

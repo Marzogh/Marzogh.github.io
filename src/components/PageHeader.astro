@@ -9,6 +9,7 @@ interface Datum {
 interface Props {
   kicker: string;
   title: string;
+  titleWordmark?: string;
   lede?: string;
   variant?: 'index' | 'index-rail' | 'article' | 'compact';
   stats?: Datum[];
@@ -19,6 +20,7 @@ interface Props {
 const {
   kicker,
   title,
+  titleWordmark,
   lede,
   variant = 'index',
   stats = [],
@@ -30,7 +32,7 @@ const {
 <header class:list={['page-header', `page-header--${variant}`]}>
   <p class="editorial-kicker">{kicker}</p>
   <div class="page-header__body">
-    <h1 id={id}>{title}</h1>
+    <h1 id={id}>{titleWordmark && title.startsWith(titleWordmark) ? <><span class="page-header__wordmark">{titleWordmark}</span>{title.slice(titleWordmark.length)}</> : title}</h1>
     {lede ? <p class="page-header__lede">{lede}</p> : null}
   </div>
 

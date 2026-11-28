@@ -29,6 +29,14 @@ export const projectCatalogue: CatalogueProject[] = [
     cover: 'social', typeface: 'plex', pubDate: '2026-11-14',
   },
   {
+    id: 'kobold', title: 'KoBOLD',
+    description: 'Sync a Kobo with your home ebook library over Tailscale.',
+    href: '/projects/kobold', action: 'Read about KoBOLD',
+    image: '/images/projects/kobold/kobold-thumbnail.webp',
+    cover: 'social', typeface: 'atkinson',
+    source: 'https://github.com/Marzogh/KoBOLD',
+  },
+  {
     id: 'the-birds-they-saw', title: 'The Birds They Saw',
     description: 'Historical bird art, connected to the birds we know today.',
     href: 'https://chipsncode.com/the-birds-they-saw/', action: 'Explore the collection',
