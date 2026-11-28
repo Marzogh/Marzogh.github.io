@@ -17,7 +17,7 @@ export const projectCatalogue: CatalogueProject[] = [
   {
     id: 'nabhastala', title: 'Nabhastala',
     description: 'Astronomy almanacs for three observing horizons.',
-    href: '/projects/nabhastala#nabhastala-picker-title', action: 'Choose an almanac',
+    href: '/nabhastala/index.html', action: 'Choose an almanac',
     image: '/images/projects/nabhastala/nabhastala-social-preview.webp',
     cover: 'social', typeface: 'atkinson', about: '/projects/nabhastala',
   },
