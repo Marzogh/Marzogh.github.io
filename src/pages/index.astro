@@ -126,7 +126,7 @@ const themes = [
 
         <div class="latest-grid">
           {latest.map(({ entry, type, href }) => {
-            const image = imageFor(entry);
+            const image = ('latestImage' in entry.data && entry.data.latestImage) || imageFor(entry);
             return (
               <a class={`latest-card latest-card--${kindClass(type)}`} href={href}>
                 <div class="latest-card__copy">

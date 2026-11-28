@@ -54,6 +54,7 @@ const projects = defineCollection({
       ]).optional(),
       demoLabel: z.string().optional(),
       image: z.string().optional(),
+      latestImage: z.string().optional(),
       imageCredit: z.string().optional(),
       titleLockup: z.object({
         primary: z.string(),
