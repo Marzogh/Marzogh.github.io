@@ -1,6 +1,6 @@
 ---
 title: Nabhastala
-description: An astronomy almanac for exploring the sky and planning observing sessions and astrophotography across three horizons.
+description: An astronomy almanac for exploring the sky, planning observing sessions and astrophotography across three horizons.
 pubDate: 2026-09-29
 draft: false
 featured: false
@@ -14,7 +14,7 @@ imageAlt: An all-sky photograph with the bright band of the Milky Way crossing t
 imageCredit: The Milky Way above Dili Village on K’gari / Fraser Island, photographed by Prajwal Bhattaram (Arcturus Photography) on 13 July 2018.
 titleLockup:
   primary: "नभस्तल"
-  primaryLanguage: sa
+  primaryLanguage: sa-Deva
   primarySubtitle: "त्रिषु दिगन्तेष्वेकं नभः"
   secondary: Nabhastala
   secondarySubtitle: Triṣu diganteṣv ekaṃ nabhaḥ
@@ -26,81 +26,92 @@ headerStyle: panel
 import NabhastalaScreenshot from '../../components/projects/NabhastalaScreenshot.astro';
 import '../../styles/nabhastala-project.css';
 
+<section class="nabhastala-section" id="about">
+
 ## The project
 
 Nabhastala began with a practical problem: astronomical data is plentiful, but working out what is genuinely useful from a particular horizon still takes time. I wanted a reference that begins with the observing location and turns the year ahead into something that can actually be planned.
 
-The almanac covers South East Queensland, Southern Tasmania and the Malabar Coast. Each location has a regional Today view, an interactive sky chart, and annual and monthly guides. The v1.0 release includes the 2026 and 2027 editions for all three regions, with downloadable datasets and printable A4 field editions.
+The almanac covers South East Queensland, Southern Tasmania and the Malabar Coast. Each location has its own daily observing view, interactive sky chart and annual and monthly guides. The 2026 and 2027 editions are available, along with the underlying data and printable field editions.
 
-The Today view is where I would start if I were heading outside tonight. The dedicated planners help with a different question: when to go out and what a particular session might offer.
+The Today page brings together the current sky, local weather and the coming night’s observing opportunities. It is where I would start if I were heading outside tonight. The dedicated planners are useful when looking further ahead or working out what a particular observing session might offer.
+
+</section>
+
+<section class="nabhastala-section" id="observing">
 
 ## Observing tools
 
 <div class="nabhastala-features">
-  <section class="nabhastala-feature">
+  <div class="nabhastala-feature">
+    <NabhastalaScreenshot
+      name="regional-sky-chart"
+      width={746}
+      height={789}
+      alt="Overhead star chart with Milky Way and labelled celestial objects"
+      caption="Regional sky chart, interface illustration."
+    />
     <div class="nabhastala-feature__copy">
 
 ### The sky now and tonight
 
-Today brings together the current sky, local weather and the coming night’s observing opportunities. The embedded chart follows the location and selected time. Use the Tonight controls to move through the observing night, or open the full sky chart and set a date and time. Select an object to see its position and, where available, its rise, transit and set times. The regional page also shows twilight, lunar conditions and planetary observing times.
+The sky chart follows the selected location and time. Explore the current sky or move to another night, identify objects and look up their position and rise, transit and set times. The regional view brings the twilight and lunar conditions together with tonight’s planetary opportunities.
 
     </div>
-    <NabhastalaScreenshot
-      name="today"
-      width={1440}
-      height={1058}
-      alt="Interactive overhead chart with labelled stars and constellations, Now and Tonight controls, and the Moon’s altitude and azimuth."
-      caption="South East Queensland Today with the embedded sky chart."
-    />
-  </section>
+  </div>
 
-  <section class="nabhastala-feature nabhastala-feature--reverse">
+  <div class="nabhastala-feature">
+    <NabhastalaScreenshot
+      name="galactic-centre-planner"
+      width={1100}
+      height={1068}
+      alt="Galactic Centre planner with annual observing window and nightly altitude graph"
+      caption="Galactic Centre planner, interface illustration."
+    />
     <div class="nabhastala-feature__copy">
 
 ### Galactic Centre observing planner
 
-The annual chart shows how Galactic Centre altitude changes through the year. Find periods when it reaches your chosen altitude during astronomical darkness and meets your lunar altitude and illumination settings. Select a night to inspect the altitude curves, usable intervals and orientation of the galactic plane before setting up.
+Find nights when the Galactic Centre is above the horizon during astronomical darkness, with the Moon’s position and illumination taken into account. The nightly plots help establish when to set up and how the Milky Way will be oriented during a session.
 
     </div>
-    <NabhastalaScreenshot
-      name="galactic-centre"
-      width={1440}
-      height={994}
-      alt="Annual heatmap of Galactic Centre altitude with lunar filtering, twilight bands and 8 June selected."
-      caption="Galactic Centre planner for South East Queensland, 2027."
-    />
-  </section>
+  </div>
 
-  <section class="nabhastala-feature">
+  <div class="nabhastala-feature">
+    <NabhastalaScreenshot
+      name="saturn-eyepiece"
+      width={970}
+      height={690}
+      alt="Simulated telescope field showing Saturn and labelled satellites"
+      caption="Saturn eyepiece view, interface illustration."
+    />
     <div class="nabhastala-feature__copy">
 
 ### Planetary observing
 
-Explore planetary visibility through the year and follow the changing positions of Jupiter’s and Saturn’s moons through a selected night. The planner shows supported satellite events and, within the forecast’s validity window, Jupiter’s Great Red Spot. The eyepiece view uses the telescope and eyepiece settings to scale the planet and place its moons within the simulated field.
-
-The Jupiter and Saturn portraits are simulations built from calculated apparent geometry and representative NASA-derived textures. The live solar image in the sky chart comes separately from NASA’s Solar Dynamics Observatory (SDO), when the feed is available.
+Explore planetary visibility through the year, the changing positions of Jupiter’s and Saturn’s moons, supported satellite events and Great Red Spot forecasts. The eyepiece view uses the telescope and eyepiece settings to show how much of the planetary system fits in the field. Calculated planet geometry is rendered using representative spacecraft-derived textures.
 
     </div>
-    <NabhastalaScreenshot
-      name="planetary"
-      width={1440}
-      height={1347}
-      alt="Saturn’s moon tracks, simulated eyepiece with labelled moons, textured portrait showing Saturn’s rings, and a table of satellite offsets."
-      caption="Saturn in the planetary planner for South East Queensland, 2027."
-    />
-  </section>
+  </div>
+
 </div>
+
+</section>
+
+<section class="nabhastala-section" id="calculations">
 
 ## Calculations and data
 
-The almanac is generated locally in Python. Skyfield and the JPL DE440s ephemeris provide the basis for the planetary and solar–lunar calculations. JPL Horizons supplies the apparent geometry of Jupiter, Saturn and their satellites. Stellar positions use the Hipparcos catalogue. Observing nights run from local noon to the following local noon in the observing region’s time zone.
+The almanac is generated locally using Python. Skyfield and the JPL DE440s ephemeris provide the basis for the planetary and solar-lunar calculations; JPL Horizons supplies the apparent geometry of Jupiter, Saturn and their satellites. Observing-night boundaries and times are calculated for the location’s own time zone.
 
-The annual and monthly guides, CSV datasets and printable field editions are generated from the calculated data. The interactive tools use those published datasets, with interpolation between samples where appropriate. Weather forecasts come separately from Open-Meteo. The observing ratings describe astronomical circumstances. Local terrain, atmospheric seeing and visual detectability are outside those ratings.
+The annual and monthly guides, CSV datasets and printable field editions are generated from the calculated data. The interactive tools use the published datasets, with interpolation where appropriate. Weather is retrieved separately from Open-Meteo. The observing ratings describe astronomical circumstances and do not guarantee clear skies or visual detectability.
 
-The release workflow validates data coverage, event timing and the files served to the browser. The methodology documents describe the source data, sampling and model limits, including the independent comparisons used to check the planetary calculations.
+The source repository documents the calculation methods, data formats, validation and the local build workflow.
 
-<ul class="nabhastala-source-links">
-  <li><a href="https://github.com/Marzogh/nabhastala/blob/main/docs/galactic-centre-data.md">Galactic Centre methodology</a></li>
-  <li><a href="https://github.com/Marzogh/nabhastala/blob/main/docs/planetary-planner-data.md">Planetary data and validation</a></li>
-  <li><a href="https://github.com/Marzogh/nabhastala/blob/main/docs/ANNUAL_WORKFLOW.md">Annual build and release workflow</a></li>
-</ul>
+<div class="nabhastala-source-links">
+  <a href="https://github.com/Marzogh/nabhastala">Source repository</a>
+  <a href="https://github.com/Marzogh/nabhastala/blob/main/docs/galactic-centre-data.md">Galactic Centre methodology</a>
+  <a href="https://github.com/Marzogh/nabhastala/blob/main/docs/planetary-planner-data.md">Planetary data and validation</a>
+</div>
+
+</section>

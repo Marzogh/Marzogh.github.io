@@ -8,18 +8,13 @@ interface Props {
 }
 
 const { name, width, height, alt, caption } = Astro.props;
-const imageBase = `/images/projects/nabhastala/${name}`;
+const src = `/images/projects/nabhastala/${name}.webp`;
 ---
 
 <figure>
-  {['light', 'dark'].map((theme) => {
-    const src = `${imageBase}-${theme}.webp`;
-    return (
-      <a href={src} class={`screenshot--${theme}`}>
-        <img src={src} width={width} height={height} alt={alt} loading="lazy" decoding="async" />
-      </a>
-    );
-  })}
+  <a href={src}>
+    <img src={src} width={width} height={height} alt={alt} loading="lazy" decoding="async" />
+  </a>
   <figcaption>{caption}</figcaption>
 </figure>
 
@@ -40,25 +35,21 @@ const imageBase = `/images/projects/nabhastala/${name}`;
     display: block;
     width: 100%;
     height: auto;
-    border: 1px solid var(--border);
     border-radius: 0;
   }
 
-  figcaption {
-    margin-top: var(--space-2);
-    color: var(--text-2);
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    line-height: 1.5;
+  @media (max-width: 680px) {
+    img {
+      max-height: 420px;
+      object-fit: contain;
+    }
   }
 
-  .screenshot--dark,
-  :global(html[data-theme='dark']) .screenshot--light { display: none; }
-
-  :global(html[data-theme='dark']) .screenshot--dark { display: block; }
-
-  @media (prefers-color-scheme: dark) {
-    :global(html:not([data-theme='light'])) .screenshot--light { display: none; }
-    :global(html:not([data-theme='light'])) .screenshot--dark { display: block; }
+  figcaption {
+    margin-top: var(--space-1);
+    color: var(--text-2);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    line-height: 1.5;
   }
 </style>

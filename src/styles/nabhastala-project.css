@@ -1,56 +1,277 @@
-.project-shell:has(.nabhastala-features) .project-panel-header__actions .project-panel-header__primary {
-  border-color: var(--accent);
-  background: var(--accent);
-  color: var(--accent-ink);
+.project-main:has(.nabhastala-features) {
+  width: min(1240px, calc(100% - 56px));
+  max-width: none;
+  padding: 0 0 60px;
 }
 
-.project-shell:has(.nabhastala-features) .project-panel-header__actions .project-panel-header__primary:hover {
-  border-color: var(--text);
+.project-main:has(.nabhastala-features) .project-back {
+  margin: 27px 0 18px;
+  font-size: 0.75rem;
+  color: var(--link);
+}
+
+.project-main:has(.nabhastala-features) .project-panel-header {
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 40px;
+  margin: 0;
+  padding: 36px 0 32px;
+  border-color: var(--border);
+  background: transparent;
+}
+
+.project-main:has(.nabhastala-features) .project-panel-header__meta {
+  margin-bottom: 20px;
+  color: var(--text-2);
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+.project-main:has(.nabhastala-features) .project-panel-header__meta span + span {
+  font-size: 0.65rem;
+}
+
+.project-main:has(.nabhastala-features) .project-title-lockup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  row-gap: 12px;
+}
+
+.project-main:has(.nabhastala-features) .project-title-lockup__rule { display: none; }
+
+.project-main:has(.nabhastala-features) .project-title-lockup__primary h1 {
+  font-family: 'Noto Sans Devanagari', var(--font-sans);
+  font-size: clamp(39px, 5vw, 66px);
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+
+.project-main:has(.nabhastala-features) .project-title-lockup__secondary {
+  margin-left: 22px;
+  padding-left: 22px;
+  border-left: 1px solid var(--border);
+}
+
+.project-main:has(.nabhastala-features) .project-title-lockup__secondary strong {
+  font-size: 1.5625rem;
+  line-height: 1.25;
+}
+
+.project-main:has(.nabhastala-features) .project-title-lockup span {
+  color: var(--text-2);
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+.project-main:has(.nabhastala-features) .project-title-lockup__note-ref a {
+  color: var(--link);
+  font-size: 0.75rem;
+}
+
+.project-main:has(.nabhastala-features) .project-panel-header__copy > p {
+  max-width: 43ch;
+  margin: 20px 0 24px;
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+
+.project-main:has(.nabhastala-features) .project-panel-header .project-taxonomy {
+  order: 1;
+  margin-top: 14px;
+}
+
+.project-main:has(.nabhastala-features) .project-panel-header__actions {
+  align-items: center;
+  gap: 14px 22px;
+  margin-top: 0;
+}
+
+.project-main:has(.nabhastala-features) .project-panel-header__actions a {
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  color: var(--link);
+  font: 0.9375rem/1.5 var(--font-sans);
+  letter-spacing: normal;
+  text-decoration: underline;
+  text-transform: none;
+}
+
+.project-main:has(.nabhastala-features) .project-panel-header__actions .project-panel-header__primary {
+  padding: 11px 20px;
   background: var(--text);
   color: var(--paper);
+  font-size: inherit;
+  font-weight: 700;
+  text-decoration: none;
 }
 
-.project-shell:has(.nabhastala-features) .project-panel-header figcaption {
+.project-main:has(.nabhastala-features) .project-panel-header__actions .project-panel-header__primary:hover {
+  text-decoration: underline;
+}
+
+.project-main:has(.nabhastala-features) .project-panel-header > figure {
+  width: min(100%, 320px);
+  justify-self: center;
+}
+
+.project-main:has(.nabhastala-features) .project-panel-header > figure img {
+  height: auto;
+  border: 0;
+  border-radius: 0;
+}
+
+.project-main:has(.nabhastala-features) .project-panel-header figcaption {
+  margin-top: 9px;
   color: var(--text-2);
+  font-size: 0.6875rem;
+  line-height: 1.6;
+}
+
+.project-main:has(.nabhastala-features) .project-body {
+  grid-template-columns: 170px minmax(0, 1fr);
+  gap: 56px;
+  margin-top: 39px;
+}
+
+.project-main:has(.nabhastala-features) .project-rail > p {
+  margin: 0 0 12px;
+  color: var(--text-2);
+  font-size: 0.6875rem;
+}
+
+.project-main:has(.nabhastala-features) .project-rail ol {
+  display: grid;
+  border-top-color: var(--border);
+  border-bottom: 0;
+}
+
+.project-main:has(.nabhastala-features) .project-rail li {
+  border-right: 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.project-main:has(.nabhastala-features) .project-rail li a {
+  padding: 10px 0;
+  font-size: 0.875rem;
+}
+
+.project-main:has(.nabhastala-features) .project-rail li a.is-active {
+  padding-left: 8px;
+  box-shadow: inset 2px 0 0 var(--accent);
+  background: transparent;
+}
+
+.project-main:has(.nabhastala-features) .project-prose { max-width: none; }
+
+.nabhastala-section { scroll-margin-top: calc(var(--header-height, 4.5rem) + 1rem); }
+
+.nabhastala-section + .nabhastala-section {
+  margin-top: 38px;
+  padding-top: 30px;
+  border-top: 1px solid var(--border);
+}
+
+.project-prose .nabhastala-section h2 {
+  margin: 0 0 17px;
+  padding: 0;
+  border: 0;
+  font-size: 1.8125rem;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+
+.project-prose .nabhastala-section p {
+  max-width: 75ch;
+  margin: 0 0 16px;
+  color: var(--text-2);
+  line-height: 1.65;
 }
 
 .nabhastala-feature {
   display: grid;
-  grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
-  grid-template-areas: 'image copy';
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.82fr);
+  gap: 30px;
   align-items: center;
-  gap: clamp(var(--space-4), 3vw, var(--space-6));
-  padding-block: var(--space-5);
+  padding: 25px 0;
+  border-bottom: 1px solid var(--border);
 }
 
-.nabhastala-feature + .nabhastala-feature {
-  border-top: 1px solid var(--border);
+.nabhastala-feature:nth-child(2) > figure { order: 2; }
+
+.nabhastala-feature:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
 }
 
-.nabhastala-feature--reverse {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr);
-  grid-template-areas: 'copy image';
+.project-prose .nabhastala-feature__copy h3 {
+  margin: 0 0 10px;
+  font-size: 1.375rem;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
 }
 
-.nabhastala-feature__copy { grid-area: copy; }
-.nabhastala-feature > figure { grid-area: image; }
-
-.nabhastala-feature__copy h3 { margin-top: 0; }
-.nabhastala-feature__copy p:last-child { margin-bottom: 0; }
+.project-prose .nabhastala-feature__copy p { font-size: 1.0625rem; }
 
 .nabhastala-source-links {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-2) var(--space-5);
-  margin: var(--space-4) 0 0;
-  padding: 0;
-  list-style: none;
+  gap: 12px 25px;
+  font-size: 0.9375rem;
 }
 
-@media (max-width: 640px) {
-  .nabhastala-feature,
-  .nabhastala-feature--reverse {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: 'copy' 'image';
+.project-main:has(.nabhastala-features) .project-end {
+  margin-top: 42px;
+  padding-top: 20px;
+  border-color: var(--border);
+}
+
+.project-main:has(.nabhastala-features) .project-end__note {
+  color: var(--text-2);
+  font: 0.8125rem/1.65 var(--font-sans);
+}
+
+@media (max-width: 950px) {
+  .project-main:has(.nabhastala-features) .project-panel-header { gap: 24px; }
+  .project-main:has(.nabhastala-features) .project-body {
+    grid-template-columns: 130px minmax(0, 1fr);
+    gap: 27px;
   }
+  .project-main:has(.nabhastala-features) .project-title-lockup__secondary {
+    margin-left: 12px;
+    padding-left: 12px;
+  }
+  .project-main:has(.nabhastala-features) .project-rail { position: sticky; }
+}
+
+@media (max-width: 680px) {
+  .project-main:has(.nabhastala-features) { width: calc(100% - 32px); }
+  .project-main:has(.nabhastala-features) .project-panel-header,
+  .project-main:has(.nabhastala-features) .project-body,
+  .nabhastala-feature { grid-template-columns: minmax(0, 1fr); }
+  .project-main:has(.nabhastala-features) .project-panel-header { padding: 22px 0; }
+  .project-main:has(.nabhastala-features) .project-panel-header__copy > p { font-size: 1.1875rem; }
+  .project-main:has(.nabhastala-features) .project-title-lockup__primary h1 { font-size: 41px; }
+  .project-main:has(.nabhastala-features) .project-title-lockup__secondary strong { font-size: 1.3125rem; }
+  .project-main:has(.nabhastala-features) .project-body {
+    gap: 26px;
+    margin-top: 26px;
+  }
+  .project-main:has(.nabhastala-features) .project-rail { position: static; }
+  .project-main:has(.nabhastala-features) .project-rail ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    border: 0;
+  }
+  .project-main:has(.nabhastala-features) .project-rail li { border: 0; }
+  .project-main:has(.nabhastala-features) .project-rail li a { padding: 0; }
+  .project-main:has(.nabhastala-features) .project-rail li a.is-active {
+    padding: 0;
+    box-shadow: none;
+    text-decoration: underline;
+  }
+  .project-prose .nabhastala-section h2 { font-size: 1.5625rem; }
+  .nabhastala-feature { gap: 16px; }
+  .nabhastala-feature:nth-child(2) > figure { order: 0; }
 }
