@@ -37,6 +37,14 @@ export const projectCatalogue: CatalogueProject[] = [
     source: 'https://github.com/Marzogh/KoBOLD',
   },
   {
+    id: 'side-quests', title: 'Side Quests',
+    description: 'A growing collection of browser-based adventure, puzzle and strategy games built around secondary school mathematics and science.',
+    href: 'https://chipsncode.com/side-quests/', action: 'Play Side Quests',
+    image: '/images/projects/side-quests/collection-far-horizons-launch-open-graph.png',
+    cover: 'social', typeface: 'atkinson', about: '/projects/side-quests',
+    source: 'https://github.com/Marzogh/side-quests',
+  },
+  {
     id: 'the-birds-they-saw', title: 'The Birds They Saw',
     description: 'Historical bird art, connected to the birds we know today.',
     href: 'https://chipsncode.com/the-birds-they-saw/', action: 'Explore the collection',

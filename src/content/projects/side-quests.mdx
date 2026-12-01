@@ -1,0 +1,185 @@
+---
+title: Side Quests
+description: A growing collection of browser-based adventure, puzzle and strategy games built around secondary school mathematics and science.
+articleStyle: editorial
+type: Educational Games
+author: Prajwal Bhattaram
+licence: MIT
+draft: false
+featured: false
+demo: https://chipsncode.com/side-quests/
+demoLabel: Play Side Quests
+github: https://github.com/Marzogh/side-quests
+tags: [education, game-development, mathematics, science, simulations, javascript]
+titleWordmarkImages:
+  light: /images/projects/side-quests/wordmark-light.svg
+  dark: /images/projects/side-quests/wordmark-dark.svg
+image: /images/projects/side-quests/collection-far-horizons-launch-open-graph.png
+imageAlt: Side Quests wordmark with cinematic artwork representing the four games.
+---
+
+import '../../styles/side-quests-project.css';
+
+<figure class="sq-figure"><img src="/images/projects/side-quests/explorer.webp" alt="An explorer overlooking a mountain landscape at sunset" width={1440} height={810} loading="eager" decoding="async" /><figcaption>The original Side Quests explorer.</figcaption></figure>
+
+Side Quests came about towards the end of the school year when I was looking for something a little more interesting for my Year 8 students to do with their mathematics after they'd finished their assessments. I wanted them to revisit some of the concepts we'd covered during the year, and I thought it might be fun to build a few games in which they'd actually need to use that mathematics.
+
+Of course, I got a little carried away.
+
+What started as a collection of mathematics games has since grown to include a fairly elaborate space exploration and civilisation-building game for my Year 9 and 10 Science students. I've had an enormous amount of fun developing these, particularly working out how to incorporate the science and mathematics into the mechanics of each game. The response from both students and teachers so far has been lovely.
+
+## Escape Protocol: Station Zero
+
+
+
+<div class="sq-meta"><span class="sq-year">Years 8–10</span><span>Mathematics · Mixed maths</span></div>
+
+<figure class="sq-figure"><img src="/images/projects/side-quests/station-exterior.webp" alt="An orbital station above the blue limb of Earth" width={1440} height={810} loading="lazy" decoding="async" /><figcaption>Station Zero</figcaption></figure>
+
+In Escape Protocol, the player finds themselves aboard an orbital space station with a number of critical systems offline. To reach the evacuation shuttle, they need to work their way through eight areas of the station, recovering equipment and restoring systems as they go.
+
+The station is designed in such a way that some areas can only be accessed once particular systems have been restored. Repairing the navigation system, for instance, provides the player with the information needed to restore the communications array, while recovering the cargo manifest allows them to proceed to the security checkpoint.
+
+Each of these areas deals with a different aspect of mathematics. In Navigation Control, players manipulate reference markers through rotations, reflections and enlargements. The Communications Array requires them to reconstruct an antenna using similar triangles and scale factors, while the Engineering Bay makes use of angle relationships, the properties of quadrilaterals and triangle congruence.
+
+<div class="sq-pair">
+<figure class="sq-figure"><img src="/images/projects/side-quests/observation-deck.webp" alt="An astronaut looking out from an orbital observation deck towards Earth" width={1440} height={810} loading="lazy" decoding="async" /><figcaption>Observation deck</figcaption></figure>
+<figure class="sq-figure"><img src="/images/projects/side-quests/systems-corridor.webp" alt="A dim station corridor with illuminated engineering consoles" width={1440} height={810} loading="lazy" decoding="async" /><figcaption>Emergency systems corridor</figcaption></figure>
+</div>
+
+Probability comes into play in the Cargo Hold, where students investigate combinations of medical and electrical supplies using concepts associated with Venn diagrams and two-way tables. Later, in Reactor Control, they examine independent events and compare theoretical probabilities with the results of simulated diagnostic tests.
+
+I've also incorporated a little computational thinking into the Computer Core, where players have to reconstruct a decision-making algorithm that classifies triangles according to their side lengths and proportions.
+
+There are interactive diagrams, controls for manipulating shapes, simulations and mathematical problems throughout the station. Students can use hints if they get stuck, and explanations are provided as they work through the challenges. The scoring system rewards independent problem-solving while still allowing students who need a little more assistance to complete the mission.
+
+<p class="sq-link"><a href="https://chipsncode.com/side-quests/play/station-zero/"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5l12 7-12 7z" fill="currentColor"/></svg>Play Escape Protocol: Station Zero</a></p>
+
+## Beat the Carnival: Championship
+
+
+
+<div class="sq-meta"><span class="sq-year">Years 8–10</span><span>Mathematics · Probability</span></div>
+
+<figure class="sq-figure"><img src="/images/projects/side-quests/carnival.webp" alt="A carnival with a brightly illuminated Ferris wheel and stalls at twilight" width={1440} height={810} loading="lazy" decoding="async" /><figcaption>The carnival</figcaption></figure>
+
+Probability lends itself particularly well to a carnival setting, and I wanted to give students the opportunity to investigate the mathematics behind some fairly familiar games of chance.
+
+Beat the Carnival consists of five attractions and a Grand Final. Players earn tickets by completing mathematical challenges at each attraction, with the Grand Final becoming available once they've worked their way through the midway.
+
+At Lucky Seven & Doubles, students investigate the possible outcomes of rolling two dice, including mutually exclusive events and combinations of outcomes. The Wheel of Fortune introduces probabilities associated with a spinner, complementary events and the chances of landing on different combinations of coloured sectors.
+
+Mystery Doors deals with compound events. Players make successive choices between doors, using the resulting pathways to explore sample spaces and the probabilities of particular sequences of outcomes. Over at the Duck Pond, they investigate overlapping sets by looking at ducks with different combinations of markings.
+
+<figure class="sq-figure"><img src="/images/projects/side-quests/midway.webp" alt="Carnival stalls with games and colourful lights" width={1440} height={811} loading="lazy" decoding="async" /><figcaption>The midway</figcaption></figure>
+
+One aspect of the game that I particularly like is the ability to actually play several of these carnival games. Students can roll the dice, spin the wheel or select a duck, and the game records the number of trials, wins and experimental probabilities. They can also run batches of simulated trials, which allows them to investigate how experimental results change as the sample size increases and compare those results with their theoretical calculations.
+
+The Workshop turns the problem around. Here, students construct their own probability wheels by selecting winning and losing sectors to satisfy a specified probability. Rather than calculating the probability of winning an existing game, they're designing a game with particular odds.
+
+The Grand Final brings together the concepts from the earlier attractions, including independent events, overlapping events and more involved probability calculations.
+
+<figure class="sq-figure"><img src="/images/projects/side-quests/championship.webp" alt="A trophy on a stage inside a carnival pavilion" width={1440} height={811} loading="lazy" decoding="async" /><figcaption>Championship pavilion</figcaption></figure>
+
+<p class="sq-link"><a href="https://chipsncode.com/side-quests/play/beat-the-carnival/"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5l12 7-12 7z" fill="currentColor"/></svg>Play Beat the Carnival: Championship</a></p>
+
+## Night Shift: The Geometry Files
+
+
+
+<div class="sq-meta"><span class="sq-year">Years 8–10</span><span>Mathematics · Geometry</span></div>
+
+<figure class="sq-figure"><img src="/images/projects/side-quests/museum-exterior.webp" alt="A classical museum entrance illuminated at night" width={1440} height={810} loading="lazy" decoding="async" /><figcaption>The museum after dark</figcaption></figure>
+
+For Night Shift, I went with a museum mystery. The museum's master artefact has been dismantled, its exhibits are out of scale, and its archives contain a number of incorrectly classified artefacts. The player has to work through the museum's galleries, recover the fragments and eventually restore the master artefact.
+
+The Restoration Lab is concerned with geometric transformations. Players are presented with a replica of an artefact fragment and a target outline. They can rotate, reflect, enlarge and reduce the replica using interactive controls until it fits the outline. Some of the later challenges require combinations of these transformations, including changes to their size and orientation.
+
+In the Model Vault, students reconstruct incorrectly scaled exhibits by calculating missing dimensions and working with enlargement and reduction factors. The Forgery Gallery then asks them to establish whether pairs of triangular fragments are congruent, similar or neither, and to determine what conclusions can reasonably be drawn from the available measurements.
+
+<figure class="sq-figure"><img src="/images/projects/side-quests/artefact.webp" alt="An illuminated geometric artefact on a workbench in a museum" width={1440} height={810} loading="lazy" decoding="async" /><figcaption>The geometric artefact</figcaption></figure>
+
+The distinction between congruence and similarity is particularly important here. Two fragments might have identical angles and look remarkably alike, but without the appropriate information about their side lengths, the player cannot establish that they are identical in size. The museum setting gives that distinction a rather useful context.
+
+The Laser Gallery deals with angle relationships in triangles, quadrilaterals and parallel lines, along with some of the reasoning required to establish triangle congruence. Students adjust measurements using interactive consoles to restore the gallery's exhibits.
+
+As with Station Zero, I've incorporated some computational thinking into the game. In the Archive Decoder, students repair the logic of a geometric classification machine, working through its decision rules and determining what information is sufficient to classify a pair of shapes.
+
+<figure class="sq-figure"><img src="/images/projects/side-quests/exhibition-hall.webp" alt="A grand museum hall with a dinosaur skeleton and arched windows" width={1440} height={810} loading="lazy" decoding="async" /><figcaption>Grand exhibition hall</figcaption></figure>
+
+There are 36 challenges spread across six areas of the museum, culminating in the Midnight Vault, where players bring together the geometry they've used throughout the game to recover the master artefact.
+
+Despite the museum being due to open at dawn, there is no actual countdown. Students can take as much time as they need to work through the geometry.
+
+<p class="sq-link"><a href="https://chipsncode.com/side-quests/play/night-shift/"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5l12 7-12 7z" fill="currentColor"/></svg>Play Night Shift: The Geometry Files</a></p>
+
+All three mathematics games are designed primarily for students in Years 8 to 10 and can be used for revision, consolidation or extension.
+
+## Far Horizons: The Space Frontier
+
+
+
+<div class="sq-meta"><span class="sq-year">Years 9–10</span><span>Science · Space &amp; biology</span></div>
+
+<figure class="sq-figure"><img src="/images/projects/side-quests/saturn.webp" alt="A spacecraft approaching a ringed planet" width={1440} height={810} loading="lazy" decoding="async" /><figcaption>Beyond the world you know</figcaption></figure>
+
+Far Horizons is considerably more ambitious. As someone who has spent a good deal of his life being interested in both biology and astronomy, the prospect of building a game that brought the two together was rather appealing.
+
+Towards the end of Year 9, students have covered a number of concepts in Biology and Earth Science, including ecosystems, the carbon cycle and environmental sustainability. In Year 10, they'll go on to study space and the universe. There is quite a lot of interesting science at the intersection of those topics, particularly if you start considering what it would take for humans to establish and sustain settlements beyond Earth.
+
+In Far Horizons, players begin exploring the Solar System, establish settlements, develop technologies and gradually acquire the capabilities required to undertake interstellar expeditions. Along the way, they have to consider where their energy comes from, how they produce food and obtain water, what resources are available to them and how they transport those resources between settlements.
+
+<figure class="sq-figure"><img src="/images/projects/side-quests/first-flight.webp" alt="A spacecraft in orbit above the Moon with Earth in the distance" width={1440} height={810} loading="lazy" decoding="async" /><figcaption>First Flight</figcaption></figure>
+
+<div class="sq-pair">
+<figure class="sq-figure"><img src="/images/projects/side-quests/martian-settlement.webp" alt="A settlement of connected habitats and solar panels on Mars" width={1440} height={810} loading="lazy" decoding="async" /><figcaption>Martian settlement</figcaption></figure>
+<figure class="sq-figure"><img src="/images/projects/side-quests/genesis-biosphere.webp" alt="A greenhouse habitat with plants and water beneath a transparent dome" width={1440} height={811} loading="lazy" decoding="async" /><figcaption>Genesis Biosphere</figcaption></figure>
+</div>
+
+The game has three modes. First Flight consists of six guided missions that introduce players to the fundamental mechanics. Explorer allows them to develop their civilisation at their own pace, while Commander introduces more demanding considerations such as workforce allocation, industrial production, fuel, cargo and supply networks.
+
+One of the more interesting aspects of developing Far Horizons has been deciding how much of the underlying science to incorporate into the simulation. There is a considerable amount of complexity involved in even a relatively small self-sustaining settlement, and I'd like students to encounter some of that complexity without making the game inaccessible to someone who has never played a strategy game before.
+
+<div class="sq-pair">
+<figure class="sq-figure"><img src="/images/projects/side-quests/far-horizon-array.webp" alt="Astronomical observatories and radio dishes beneath a starry sky" width={1440} height={810} loading="lazy" decoding="async" /><figcaption>Far Horizon Array</figcaption></figure>
+<figure class="sq-figure"><img src="/images/projects/side-quests/orbital-shipyard.webp" alt="A large spacecraft under construction in an orbital shipyard" width={1440} height={811} loading="lazy" decoding="async" /><figcaption>Orbital Shipyard</figcaption></figure>
+</div>
+
+I've also included scientific research, technological development, large engineering projects and distinctions for various achievements, so there are several different ways in which players can approach the game.
+
+<div class="sq-pair">
+<figure class="sq-figure"><img src="/images/projects/side-quests/daedalus.webp" alt="A speculative fusion-powered spacecraft with spherical propellant tanks" width={1440} height={810} loading="lazy" decoding="async" /><figcaption>Project Daedalus</figcaption></figure>
+<figure class="sq-figure"><img src="/images/projects/side-quests/stellar-frontier.webp" alt="A spacecraft approaching an extrasolar planet under a red star" width={1440} height={810} loading="lazy" decoding="async" /><figcaption>The stellar frontier</figcaption></figure>
+</div>
+
+<p class="sq-link"><a href="https://chipsncode.com/side-quests/play/far-horizons/"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5l12 7-12 7z" fill="currentColor"/></svg>Play Far Horizons: The Space Frontier</a></p>
+
+<p class="sq-link sq-guide-links"><a href="/side-quests/play/far-horizons/student-quick-start.html">Student Quick Start</a><a href="/side-quests/play/far-horizons/teacher-guide.html">Teacher Guide</a></p>
+
+## Building games for the classroom
+
+
+
+There are some fairly practical considerations when developing software for use in schools. Students don't necessarily have permission to install software, access to external websites can be restricted, and I don't particularly want to have to administer another set of student accounts.
+
+All four games run in a web browser and are also available as standalone HTML files. Teachers can distribute these through their usual learning management system, and students can open them locally in their browsers, subject to their school's device policies.
+
+Progress and scores are stored locally. Students can download score slips and send them to their teacher, who can import them into a class leaderboard using the built-in teacher mode. This allows me to run a little classroom competition without having to maintain a server or collect student information centrally.
+
+Teachers can also view rankings for individual areas of the games, which is quite useful when you consider that a student's overall score might conceal considerable differences in their understanding of particular mathematical concepts.
+
+Far Horizons also allows players to export their entire expedition as a JSON file. Given that an expedition can extend well beyond a single lesson, being able to save it at school and continue playing at home is quite useful.
+
+## Playing and adapting the games
+
+
+
+The games are freely available through the Side Quests website. Although I've developed them around concepts from the Australian Curriculum, you certainly don't have to be a school student to have a go at them.
+
+I've made the original game code and artwork available under the MIT licence. If you're a teacher and would like to use or adapt any of the games for your own classes, please feel free to do so.
+
+I'll be adding more games to Side Quests as time goes on, drawing on the different subjects and topics I teach. There are quite a few areas of mathematics and science that I'd like to explore through games, and I suspect I'll have plenty of ideas as I work through the curriculum with my students each year. The existing games will continue to evolve as well, particularly as I get more feedback from the students and teachers who use them.
+
+<p class="sq-link"><a href="https://chipsncode.com/side-quests/"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5l12 7-12 7z" fill="currentColor"/></svg>Play Side Quests</a></p>
+
+<p class="sq-link"><a href="https://github.com/Marzogh/side-quests"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17 17 7M7 7h10v10"/></svg>Source code on GitHub</a></p>

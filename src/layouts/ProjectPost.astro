@@ -19,8 +19,10 @@ type Props = CollectionEntry<'projects'>['data'] & {
 const {
   title,
   titleWordmark,
+  titleWordmarkImages,
   description,
   author,
+  licence,
   articleStyle = 'default',
   pubDate,
   updatedDate,
@@ -50,6 +52,7 @@ const meta = [
   ...(pubDate ? [{ label: 'Published', value: dateFormatter.format(pubDate) }] : []),
   ...(updatedDate ? [{ label: 'Updated', value: dateFormatter.format(updatedDate) }] : []),
   { label: 'Format', value: projectKind },
+  ...(licence ? [{ label: 'Licence', value: licence }] : []),
 ];
 ---
 
@@ -132,6 +135,7 @@ const meta = [
               kicker={`Projects / ${projectKind}`}
               title={title}
               titleWordmark={titleWordmark}
+              titleWordmarkImages={titleWordmarkImages}
               lede={description}
               variant="article"
               meta={meta}

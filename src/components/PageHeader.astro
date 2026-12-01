@@ -10,6 +10,7 @@ interface Props {
   kicker: string;
   title: string;
   titleWordmark?: string;
+  titleWordmarkImages?: { light: string; dark: string };
   lede?: string;
   variant?: 'index' | 'index-rail' | 'article' | 'compact';
   stats?: Datum[];
@@ -21,6 +22,7 @@ const {
   kicker,
   title,
   titleWordmark,
+  titleWordmarkImages,
   lede,
   variant = 'index',
   stats = [],
@@ -32,7 +34,13 @@ const {
 <header class:list={['page-header', `page-header--${variant}`]}>
   <p class="editorial-kicker">{kicker}</p>
   <div class="page-header__body">
-    <h1 id={id}>{titleWordmark && title.startsWith(titleWordmark) ? <><span class="page-header__wordmark">{titleWordmark}</span>{title.slice(titleWordmark.length)}</> : title}</h1>
+    <h1 id={id}>{titleWordmarkImages ? (
+      <span class="project-title-wordmark">
+        <span class="sr-only">{title}</span>
+        <img src={titleWordmarkImages.light} alt="" class="project-title-wordmark__light" />
+        <img src={titleWordmarkImages.dark} alt="" class="project-title-wordmark__dark" />
+      </span>
+    ) : titleWordmark && title.startsWith(titleWordmark) ? <><span class="page-header__wordmark">{titleWordmark}</span>{title.slice(titleWordmark.length)}</> : title}</h1>
     {lede ? <p class="page-header__lede">{lede}</p> : null}
   </div>
 
@@ -72,6 +80,36 @@ const {
     font-size: clamp(2.9rem, 4.4vw, 4.6rem);
     line-height: 0.96;
     letter-spacing: -0.052em;
+  }
+
+  .project-title-wordmark {
+    display: block;
+  }
+
+  .project-title-wordmark img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 0;
+  }
+
+  .project-title-wordmark .project-title-wordmark__dark,
+  :global(html[data-theme="dark"]) .project-title-wordmark__light {
+    display: none;
+  }
+
+  :global(html[data-theme="dark"]) .project-title-wordmark .project-title-wordmark__dark {
+    display: block;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :global(html:not([data-theme="light"])) .project-title-wordmark__light {
+      display: none;
+    }
+
+    :global(html:not([data-theme="light"])) .project-title-wordmark .project-title-wordmark__dark {
+      display: block;
+    }
   }
 
   .page-header__lede {

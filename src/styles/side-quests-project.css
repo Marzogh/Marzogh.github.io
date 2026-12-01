@@ -1,0 +1,112 @@
+/* Artwork and curriculum details for the Side Quests article. */
+.project-shell:has(.sq-figure) .project-title-wordmark {
+  width: min(520px, 100%);
+  aspect-ratio: 1200 / 256;
+}
+
+.project-prose .sq-figure {
+  max-width: none;
+  margin: 1.6rem 0 1.9rem;
+}
+
+.project-prose > .sq-figure:first-child {
+  margin-top: 0;
+}
+
+.sq-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0;
+}
+
+.sq-figure figcaption {
+  margin: 0.5rem 0 0;
+  color: var(--text-2);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1.45;
+}
+
+.sq-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.6rem 0 1.9rem;
+}
+
+.sq-pair .sq-figure {
+  margin: 0;
+}
+
+.sq-meta {
+  --sq-tag: #785017;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.85rem;
+  margin: 0.4rem 0 1.15rem;
+  color: var(--text-2);
+  font-size: 0.86rem;
+}
+
+.sq-year {
+  padding: 0.12rem 0.42rem;
+  border: 1px solid var(--sq-tag);
+  color: var(--sq-tag);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.sq-link a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  color: var(--link, var(--accent));
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.sq-link a:hover {
+  text-decoration: underline;
+}
+
+.sq-link svg {
+  flex: none;
+}
+
+.sq-guide-links {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.25rem;
+}
+
+.sq-guide-links a {
+  text-decoration: underline;
+}
+
+:root[data-theme="dark"] .sq-meta {
+  --sq-tag: #f2b53d;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .sq-meta {
+    --sq-tag: #f2b53d;
+  }
+}
+
+@media (max-width: 540px) {
+  .sq-pair {
+    grid-template-columns: 1fr;
+    gap: 1.1rem;
+  }
+
+  .project-prose .sq-figure {
+    margin: 1.25rem 0 1.5rem;
+  }
+
+  .project-prose .sq-pair .sq-figure {
+    margin: 0;
+  }
+}
