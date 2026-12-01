@@ -516,6 +516,22 @@ const headerStyle = entry.data.headerStyle ?? 'panel';
     color: rgba(231, 236, 245, 0.92);
   }
 
+  :global(html[data-theme="light"]) .astro-hero.panel,
+  :global(html[data-theme="light"]) .astro-side,
+  :global(html[data-theme="light"]) .astro-prose :global(.astro-note) {
+    background: var(--surface);
+  }
+
+  :global(html[data-theme="light"]) .astro-meta-card,
+  :global(html[data-theme="light"]) .astro-process__step {
+    background: var(--surface-raised);
+  }
+
+  :global(html[data-theme="light"]) .astro-prose :global(.astro-note) {
+    border-color: var(--border);
+    color: var(--text-2);
+  }
+
   .astro-prose :global(.astro-note h3),
   .astro-prose :global(.astro-note p:last-child) {
     margin-bottom: 0;

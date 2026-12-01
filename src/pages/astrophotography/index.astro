@@ -177,6 +177,10 @@ function formatSessionDate(d: any) {
       linear-gradient(180deg, rgba(11, 16, 32, 0.92), rgba(7, 10, 18, 0.98));
   }
 
+  :global(html[data-theme="light"]) .card {
+    background: var(--surface-raised);
+  }
+
   .card:hover {
     transform: translateY(-2px);
     box-shadow: var(--shadow-md);

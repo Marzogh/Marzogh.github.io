@@ -822,7 +822,7 @@ body:has(.edge-drawer-instance .edge-drawer-toggle:checked:not(.edge-drawer-togg
    Apply by adding class="theme-photo" to <body> or a top wrapper.
 ------------------------------------------------------------ */
 
-.theme-photo {
+:root:not([data-theme="light"]) .theme-photo {
   color-scheme: dark;
 
   --paper: #050814;
@@ -858,7 +858,7 @@ body:has(.edge-drawer-instance .edge-drawer-toggle:checked:not(.edge-drawer-togg
   --header-chip-border: rgba(148, 163, 184, 0.18);
 }
 
-body.theme-photo {
+:where(:root:not([data-theme="light"])) body.theme-photo {
   background:
     radial-gradient(1100px 340px at 18% 0%, color-mix(in srgb, var(--accent) 22%, transparent 78%), transparent 58%),
     radial-gradient(900px 320px at 82% 8%, color-mix(in srgb, var(--accent) 14%, transparent 86%), transparent 60%),
@@ -877,6 +877,9 @@ body.theme-photo {
 
 .theme-photo .panel {
   border-radius: 22px;
+}
+
+:where(:root:not([data-theme="light"])) .theme-photo .panel {
   background: rgba(255, 255, 255, 0.03);
 }
 
@@ -886,13 +889,13 @@ body.theme-photo {
   font-size: clamp(2.4rem, 3.2vw, 3.4rem);
 }
 
-.theme-photo code {
+:where(:root:not([data-theme="light"])) .theme-photo code {
   border-color: rgba(229, 231, 235, 0.18);
   background: rgba(255, 255, 255, 0.06);
   color: var(--text);
 }
 
-.theme-photo th {
+:where(:root:not([data-theme="light"])) .theme-photo th {
   background: rgba(255, 255, 255, 0.06);
 }
 
@@ -962,7 +965,7 @@ body.theme-edu {
     --header-chip-border: rgba(236, 231, 221, 0.12);
   }
 
-  body {
+  :where(:root:not([data-theme="light"])) body {
     background:
       radial-gradient(1100px 340px at 18% 0%, rgba(215, 204, 178, 0.09), transparent 58%),
       radial-gradient(900px 320px at 82% 8%, rgba(142, 131, 110, 0.08), transparent 60%),
@@ -970,47 +973,45 @@ body.theme-edu {
       var(--paper);
   }
 
-  a:visited {
+  :where(:root:not([data-theme="light"])) a:visited {
     color: color-mix(in srgb, var(--link) 82%, #c5b79b 18%);
   }
 
-  code {
+  :where(:root:not([data-theme="light"])) code {
     border-color: rgba(235, 229, 214, 0.14);
     background: rgba(255, 248, 234, 0.05);
     color: var(--text);
   }
 
-  pre {
+  :where(:root:not([data-theme="light"])) pre {
     border-color: rgba(235, 229, 214, 0.12);
   }
 
-  th {
+  :where(:root:not([data-theme="light"])) th {
     background: rgba(255, 248, 234, 0.05);
   }
 
   /* Panels/cards */
-  .panel {
+  :where(:root:not([data-theme="light"])) .panel {
     background: rgba(255, 248, 234, 0.03);
   }
 
   /* Form controls */
-  textarea,
-  input,
-  select {
+  :where(:root:not([data-theme="light"])) :is(textarea, input, select) {
     background: rgba(255, 248, 234, 0.03);
     color: var(--text);
     border-color: rgba(235, 229, 214, 0.14);
   }
 
   /* Buttons */
-  .btn,
-  button {
+  :where(:root:not([data-theme="light"])) .btn,
+  :where(:root:not([data-theme="light"])) button {
     background: var(--button-bg);
     border-color: var(--button-border);
     color: var(--button-ink);
   }
 
-  .btn--primary {
+  :where(:root:not([data-theme="light"])) .btn--primary {
     background: var(--button-primary-bg);
     color: var(--button-primary-ink) !important;
     border-color: var(--button-primary-border);
@@ -1019,7 +1020,7 @@ body.theme-edu {
     letter-spacing: 0.01em;
   }
 
-  .btn--primary:hover {
+  :where(:root:not([data-theme="light"])) .btn--primary:hover {
     background: var(--button-primary-hover-bg);
     color: var(--button-primary-hover-ink) !important;
     border-color: var(--button-primary-hover-bg);
@@ -1027,7 +1028,12 @@ body.theme-edu {
 }
 
 /* Explicit user override via <html data-theme="dark|light"> (set by the header toggle) */
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
 :root[data-theme="dark"] {
+  color-scheme: dark;
   --paper: #181b1f;
   --surface: #1d2126;
   --surface-2: #242930;
