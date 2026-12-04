@@ -1,0 +1,78 @@
+---
+import type { Photograph as Photo, Subject } from '../../data/arcp/photographs';
+import { credit, dateLabel } from '../../data/arcp/photographs';
+import Photograph from './Photograph.astro';
+
+interface Props {
+  subject: Subject;
+  initial: Photo;
+  date?: string | Date;
+  sizes: string;
+  eager?: boolean;
+  gallery?: boolean;
+}
+
+const { subject, initial, date, sizes, eager = true, gallery = false } = Astro.props;
+const versions = [initial, ...subject.images.filter((photo) => photo.id !== initial.id && ['primary', 'revision'].includes(photo.role))];
+const captions = (photo: Photo) => [date && dateLabel(date), photo.role === 'revision' && photo.processing ? `${photo.processing} reprocessing` : photo.caption ?? photo.label, photo.processedDate && `Processed ${dateLabel(photo.processedDate)}`].filter(Boolean);
+---
+
+<arcp-versions>
+  <figure>
+    <div data-current-photo>
+      <Photograph subject={subject.id} photo={initial} title={subject.title} sizes={sizes} eager={eager} gallery={gallery} />
+    </div>
+    <figcaption>
+      <span data-version-caption>{captions(initial).join(' · ')}</span>
+      <span data-version-credit>{initial.credit ?? credit}</span>
+    </figcaption>
+  </figure>
+  {versions.length > 1 && (
+    <div class="arcp-versions" role="group" aria-label="Processing version">
+      {versions.map((photo) => (
+        <button
+          hidden
+          type="button"
+          data-version={photo.id}
+          aria-pressed={photo.id === initial.id ? 'true' : 'false'}
+        >{photo.label ?? photo.id}</button>
+      ))}
+      {versions.find((photo) => photo.link)?.link && (
+        <a href={versions.find((photo) => photo.link)!.link}>Processing notes</a>
+      )}
+    </div>
+  )}
+  {versions.length > 1 && versions.map((photo) => (
+    <template data-version-template={photo.id} data-caption={captions(photo).join(' · ')} data-credit={photo.credit ?? credit}>
+      <Photograph subject={subject.id} photo={photo} title={subject.title} sizes={sizes} gallery={gallery} />
+    </template>
+  ))}
+</arcp-versions>
+
+<script>
+  class ArcpVersions extends HTMLElement {
+    connectedCallback() {
+      const current = this.querySelector('[data-current-photo]');
+      const caption = this.querySelector('[data-version-caption]');
+      const credit = this.querySelector('[data-version-credit]');
+      const buttons = [...this.querySelectorAll<HTMLButtonElement>('[data-version]')];
+      for (const button of buttons) {
+        button.hidden = false;
+        button.addEventListener('click', () => {
+          if (button.getAttribute('aria-pressed') === 'true') return;
+          const template = this.querySelector<HTMLTemplateElement>(`[data-version-template="${button.dataset.version}"]`);
+          if (!template || !current || !caption || !credit) return;
+          const image = template.content.cloneNode(true) as DocumentFragment;
+          const gallery = this.closest<HTMLElement>('[data-gallery]');
+          const thumbnail = image.querySelector('img');
+          if (gallery?.classList.contains('arcp-list') && thumbnail) thumbnail.sizes = gallery.dataset.listSizes!;
+          current.replaceChildren(image);
+          caption.textContent = template.dataset.caption ?? '';
+          credit.textContent = template.dataset.credit ?? '';
+          for (const option of buttons) option.setAttribute('aria-pressed', String(option === button));
+        });
+      }
+    }
+  }
+  customElements.define('arcp-versions', ArcpVersions);
+</script>

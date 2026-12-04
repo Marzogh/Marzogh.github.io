@@ -3,7 +3,6 @@
 
   Notes:
   - This file is intentionally "framework-light" (no Tailwind required).
-  - The "photo-forward" look is activated by adding class="theme-photo" on <body> or a top wrapper.
 */
 
 :root {
@@ -815,88 +814,6 @@ body:has(.edge-drawer-instance .edge-drawer-toggle:checked:not(.edge-drawer-togg
   clip: rect(1px, 1px, 1px, 1px);
   clip-path: inset(50%);
   white-space: nowrap;
-}
-
-/* ------------------------------------------------------------
-   Photo-forward theme (inactive until applied)
-   Apply by adding class="theme-photo" to <body> or a top wrapper.
------------------------------------------------------------- */
-
-:root:not([data-theme="light"]) .theme-photo {
-  color-scheme: dark;
-
-  --paper: #050814;
-  --surface: #0b1020;
-  --surface-2: #0f1730;
-  --surface-raised: color-mix(in srgb, var(--surface) 88%, #ffffff 12%);
-  --surface-glass: color-mix(in srgb, var(--surface) 76%, #ffffff 24%);
-  --surface-glass-border: rgba(148, 163, 184, 0.32);
-  --surface-accent-soft: color-mix(in srgb, var(--accent) 16%, var(--surface-raised) 84%);
-  --surface-coral-soft: color-mix(in srgb, var(--coral) 16%, var(--surface-raised) 84%);
-
-  --text: #e7ecf5;
-  --text-2: rgba(231, 236, 245, 0.84);
-  --muted: rgba(231, 236, 245, 0.68);
-
-  --border: rgba(148, 163, 184, 0.18);
-  --border-2: rgba(148, 163, 184, 0.28);
-
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
-  --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.45);
-
-  --accent: #60a5fa;
-  --link: #93c5fd;
-  --link-hover: #bfdbfe;
-  --focus: color-mix(in srgb, var(--neon) 80%, transparent 20%);
-
-  --code-bg: #02050d;
-  --code-ink: #e7ecf5;
-
-  --header-bg: rgba(7, 10, 18, 0.78);
-  --header-border: rgba(148, 163, 184, 0.16);
-  --header-chip-bg: rgba(7, 10, 18, 0.55);
-  --header-chip-border: rgba(148, 163, 184, 0.18);
-}
-
-:where(:root:not([data-theme="light"])) body.theme-photo {
-  background:
-    radial-gradient(1100px 340px at 18% 0%, color-mix(in srgb, var(--accent) 22%, transparent 78%), transparent 58%),
-    radial-gradient(900px 320px at 82% 8%, color-mix(in srgb, var(--accent) 14%, transparent 86%), transparent 60%),
-    radial-gradient(700px 140px at 55% 0%, color-mix(in srgb, var(--neon) 9%, transparent 91%), transparent 68%),
-    var(--paper);
-}
-
-.theme-photo main {
-  max-width: min(1200px, calc(100% - 2 * var(--space-5)));
-}
-
-.theme-photo .prose img,
-.theme-photo img {
-  border-radius: 20px;
-}
-
-.theme-photo .panel {
-  border-radius: 22px;
-}
-
-:where(:root:not([data-theme="light"])) .theme-photo .panel {
-  background: rgba(255, 255, 255, 0.03);
-}
-
-/* Slightly more generous headings for gallery-style pages */
-
-.theme-photo h1 {
-  font-size: clamp(2.4rem, 3.2vw, 3.4rem);
-}
-
-:where(:root:not([data-theme="light"])) .theme-photo code {
-  border-color: rgba(229, 231, 235, 0.18);
-  background: rgba(255, 255, 255, 0.06);
-  color: var(--text);
-}
-
-:where(:root:not([data-theme="light"])) .theme-photo th {
-  background: rgba(255, 255, 255, 0.06);
 }
 
 /* ------------------------------------------------------------

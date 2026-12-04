@@ -26,8 +26,7 @@ gallery:
   - ../../assets/astrophotography/iss-over-the-moon/moon-after-transit.jpg
 ---
 
-import transitMap from '../../assets/astrophotography/iss-over-the-moon/transit-map.jpg';
-import setupShot from '../../assets/astrophotography/iss-over-the-moon/setup-at-white-hill-car-park.jpg';
+import ContextPhoto from '../../components/arcp/ContextPhoto.astro';
 
 This was my first real swing at astrophotography.
 
@@ -45,7 +44,7 @@ Objectively, this is not a perfect image. It was never going to be. But that is 
 
 <div class="astro-split">
   <figure>
-    <img src={transitMap.src} alt="Prediction map showing the ISS transit path over Brisbane for 21 November 2015." />
+    <ContextPhoto subject="iss-over-the-moon" revision="transit-map" />
     <figcaption>The transit prediction graphic that made the whole outing possible.</figcaption>
   </figure>
 
@@ -68,7 +67,7 @@ I was 28, crouched behind a borrowed lens in a suburban car park, manually nudgi
 
 <div class="astro-split">
   <figure>
-    <img src={setupShot.src} alt="Setup shot from White Hill Reserve car park showing me using a Nikon D90 with a long lens on a tripod." />
+    <ContextPhoto subject="iss-over-the-moon" revision="setup" />
     <figcaption>28-year-old me, attempting to look composed while manually tracking the Moon.</figcaption>
   </figure>
 

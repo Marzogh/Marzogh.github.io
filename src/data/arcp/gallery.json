@@ -1,0 +1,125 @@
+[
+  {
+    "id": "ngc-6188",
+    "title": "NGC 6188 & the Dragon’s Egg",
+    "category": "Deep sky",
+    "description": "The Fighting Dragons of Ara and the surrounding field, revisited in PixInsight.",
+    "link": "/notebook/pixinsight-deep-sky-processing-checklist/",
+    "linkLabel": "Processing notes",
+    "images": [
+      {
+        "id": "pixinsight",
+        "label": "Reprocessed",
+        "source": "public/images/projects/pixinsight-deep-sky-processing-checklist/ngc-6188-reprocessed.jpg",
+        "alt": "Red emission nebulosity, dark dust lanes and stars around NGC 6188 and the Dragon’s Egg",
+        "role": "primary",
+        "processing": "PixInsight",
+        "assumeSrgb": true
+      }
+    ]
+  },
+  {
+    "id": "milky-way-kgari",
+    "title": "The Milky Way above K’gari",
+    "category": "Nightscapes",
+    "description": "An all-sky view above Dili Village, on K’gari / Fraser Island.",
+    "captureDate": "2018-07-13",
+    "location": "Dili Village, K’gari / Fraser Island",
+    "link": "/projects/nabhastala/",
+    "linkLabel": "View in Nabhastala",
+    "images": [
+      {
+        "id": "original",
+        "source": "public/images/projects/nabhastala/nabhastala-milky-way.jpg",
+        "alt": "All-sky photograph of the Milky Way framed by a ring of silhouetted trees above Dili Village",
+        "role": "primary",
+        "assumeSrgb": true
+      }
+    ]
+  },
+  {
+    "id": "iss-over-the-moon",
+    "title": "ISS Over the Moon",
+    "category": "Events",
+    "description": "My first astrophotography session, with a Nikon D90 and a borrowed 400mm lens.",
+    "session": "iss-over-the-moon",
+    "social": "transit",
+    "images": [
+      {
+        "id": "transit",
+        "source": "src/assets/astrophotography/iss-over-the-moon/iss-across-the-moon.jpg",
+        "alt": "The cratered Moon with the International Space Station crossing its face",
+        "role": "primary",
+        "caption": "During the transit",
+        "sequence": 2
+      },
+      {
+        "id": "before",
+        "source": "src/assets/astrophotography/iss-over-the-moon/moon-before-transit.jpg",
+        "alt": "The Moon just before the International Space Station crossed its face",
+        "role": "sequence",
+        "caption": "Before the transit",
+        "sequence": 1
+      },
+      {
+        "id": "after",
+        "source": "src/assets/astrophotography/iss-over-the-moon/moon-after-transit.jpg",
+        "alt": "The Moon after the International Space Station cleared its face",
+        "role": "sequence",
+        "caption": "After the transit",
+        "sequence": 3
+      },
+      {
+        "id": "transit-map",
+        "source": "src/assets/astrophotography/iss-over-the-moon/transit-map.jpg",
+        "role": "context",
+        "inline": true,
+        "alt": "Prediction map showing the ISS transit path over Brisbane for 21 November 2015.",
+        "assumeSrgb": true
+      },
+      {
+        "id": "setup",
+        "source": "src/assets/astrophotography/iss-over-the-moon/setup-at-white-hill-car-park.jpg",
+        "role": "context",
+        "inline": true,
+        "alt": "Setup shot from White Hill Reserve car park showing me using a Nikon D90 with a long lens on a tripod.",
+        "assumeSrgb": true
+      }
+    ]
+  },
+  {
+    "id": "rho-ophiuchi-cloud-complex",
+    "title": "Rho Ophiuchi Cloud Complex",
+    "category": "Deep sky",
+    "description": "218 three-minute exposures with the RedCat 51 and ASI2600MC Pro.",
+    "session": "rho-ophiuchi-cloud-complex",
+    "feature": "pixinsight",
+    "social": "original",
+    "images": [
+      {
+        "id": "original",
+        "label": "Original",
+        "source": "src/assets/astrophotography/rho-ophiuchi-cloud-complex/rho-ophiuchi-cloud-complex.jpg",
+        "alt": "Original 2021 Rho Ophiuchi photograph with golden and blue reflection nebulae, dense stars and its signed border",
+        "role": "primary",
+        "processing": "AstroPixel Processor and Photoshop"
+      },
+      {
+        "id": "pixinsight",
+        "label": "Reprocessed",
+        "source": "public/images/projects/pixinsight-deep-sky-processing-checklist/rho-ophiuchi-reprocessed.jpg",
+        "alt": "Rho Ophiuchi field with golden reflection nebulosity, blue stars and intricate dark dust lanes",
+        "role": "revision",
+        "processing": "PixInsight",
+        "link": "/notebook/pixinsight-deep-sky-processing-checklist/",
+        "assumeSrgb": true
+      },
+      {
+        "id": "equipment",
+        "source": "src/assets/astrophotography/rho-ophiuchi-cloud-complex/equipment-rig.jpg",
+        "alt": "Astrophotography rig used for the Rho Ophiuchi session.",
+        "role": "context"
+      }
+    ]
+  }
+]

@@ -1,0 +1,34 @@
+---
+import { assetsFor, type Photograph } from '../../data/arcp/photographs';
+import Icon from './Icon.astro';
+
+interface Props {
+  subject: string;
+  photo: Photograph;
+  title: string;
+  sizes: string;
+  eager?: boolean;
+  gallery?: boolean;
+}
+
+const { subject, photo, title, sizes, eager = false, gallery = false } = Astro.props;
+const variants = assetsFor(subject, photo.id);
+const candidates = variants.filter(({ purpose, width, height }) => purpose === 'display' && (!gallery || Math.max(width, height) <= 1280));
+const image = candidates.at(-1)!;
+const viewer = variants.find(({ purpose }) => purpose === 'viewer')!;
+---
+
+<a class="arcp-photo" href={viewer.url} data-arcp-view={title} aria-label={`Enlarge ${photo.alt}`}>
+  <img
+    src={image.url}
+    srcset={candidates.map(({ url, width }) => `${url} ${width}w`).join(', ')}
+    sizes={sizes}
+    width={image.width}
+    height={image.height}
+    alt={photo.alt}
+    loading={eager ? 'eager' : 'lazy'}
+    fetchpriority={eager ? 'high' : undefined}
+    decoding="async"
+  />
+  <span class="arcp-expand"><Icon name="enlarge" /></span>
+</a>

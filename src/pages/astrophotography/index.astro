@@ -4,230 +4,207 @@ import { Image } from 'astro:assets';
 import BaseHead from '../../components/BaseHead.astro';
 import Footer from '../../components/Footer.astro';
 import Header from '../../components/Header.astro';
-import IndexHeader from '../../components/IndexHeader.astro';
+import Appearance from '../../components/arcp/Appearance.astro';
+import Icon from '../../components/arcp/Icon.astro';
+import Photograph from '../../components/arcp/Photograph.astro';
+import PhotoVersions from '../../components/arcp/PhotoVersions.astro';
+import PhotoViewer from '../../components/arcp/PhotoViewer.astro';
+import darkWordmark from '../../assets/branding/arcp/ArcP Watermark (White).webp?url';
+import lightWordmark from '../../assets/branding/arcp/ArcP Watermark (Black).webp?url';
+import { dateLabel, integrationLabel, primaryPhoto, publishedSubjects, socialImage } from '../../data/arcp/photographs';
+import '../../styles/arcp.css';
 
-const sessions = (await getCollection('astrophotography', ({ data }) => !data.draft)).sort(
-  (a, b) => (b.data.sessionDate?.valueOf() ?? 0) - (a.data.sessionDate?.valueOf() ?? 0)
-);
-const astrophotographyTargets = [...new Set(sessions.map((session) => session.data.target).filter(Boolean))];
-
-function pickThumb(data: any) {
-  // Prefer a dedicated thumbnail if your collection schema provides one.
-  // Fall back to common cover fields (heroImage/coverImage) if present.
-  return data.thumbnail ?? data.thumb ?? data.cover ?? data.coverImage ?? data.heroImage ?? data.image ?? null;
-}
-
-function formatSessionDate(d: any) {
-  if (!d) return null;
-  const date = d instanceof Date ? d : new Date(d);
-  if (Number.isNaN(date.valueOf())) return null;
-  return date.toLocaleDateString('en-AU', { year: 'numeric', month: 'short', day: '2-digit' });
-}
+const sessions = await getCollection('astrophotography', ({ data }) => !data.draft);
+const byId = new Map(sessions.map((entry) => [entry.id, entry.data]));
+const subjects = publishedSubjects.filter(({ session }) => !session || byId.has(session));
+const legacy = sessions.filter((entry) => !subjects.some(({ session }) => session === entry.id));
+const featured = subjects.find(({ feature }) => feature);
+const featuredSession = featured?.session ? byId.get(featured.session) : undefined;
+const selected = featured?.images.find(({ id }) => id === featured.feature);
+const featuredDate = featuredSession?.sessionDate ?? featured?.captureDate;
+const integration = integrationLabel(featuredSession?.totalIntegrationMinutes);
+const categories = [...new Set(subjects.flatMap(({ category }) => category ? [category] : []))].sort();
+const gridSizes = '(max-width: 390px) calc(100vw - 40px), (max-width: 700px) 43vw, (max-width: 1050px) 44vw, (max-width: 1550px) 21vw, 315px';
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en-AU">
   <head>
+    <Appearance />
     <BaseHead
-      title="Astrophotography — Chips’nCode"
-      description="Imaging sessions, gear notes, processing workflows, and astrophotography experiments."
+      title="Astrophotography | Chips’nCode"
+      description="Photographs of the night sky, the stories behind them, and notes on how they were made."
+      image={featured && selected ? socialImage(featured, selected.id) : undefined}
     />
   </head>
-  <body class="theme-photo">
+  <body class="arcp">
+    <a class="arcp-skip" href="#main">Skip to content</a>
     <Header />
 
-    <main>
-      <IndexHeader
-        eyebrow="Astrophotography"
-        title="Astrophotography"
-        lede="Sessions, targets, gear configurations, calibration details, and processing pipelines — written so future-me can reproduce the results."
-        terminalTitle="astro.index"
-        statusLines={[
-          { label: 'sessions', value: sessions.length },
-          { label: 'targets_logged', value: astrophotographyTargets.length },
-          { label: 'featured_sessions', value: sessions.filter((session) => session.data.featured).length },
-        ]}
-      />
-
-      <p class="almanac-link">
-        <a href="/nabhastala/index.html">Choose a Nabhastala almanac <span aria-hidden="true">→</span></a>
-      </p>
-
-      {sessions.length === 0 ? (
-        <div class="panel panel--soft empty">
-          <p class="empty-title">First light soon ✨</p>
-          <p class="empty-sub">
-            When you add a session, give it a <code>thumbnail</code> (preferred) or <code>heroImage</code> in the frontmatter and it’ll
-            show up here automatically.
-          </p>
+    <main id="main" class="arcp-wrap">
+      <section class="arcp-exhibition" aria-labelledby="arcp-title">
+        <div class="arcp-intro">
+          <h1 id="arcp-title" class="sr-only">Astrophotography</h1>
+          <div class="arcp-masthead">
+            <img class="arcp-mark-light" src={lightWordmark} width="2048" height="286" alt="Arcturus Photography" loading="lazy" decoding="async" />
+            <img class="arcp-mark-dark" src={darkWordmark} width="2048" height="286" alt="Arcturus Photography" loading="lazy" decoding="async" />
+          </div>
+          <p>Photographs of the night sky, the stories behind them, and notes on how they were made.</p>
         </div>
-      ) : (
-        <section class="grid" aria-label="Astrophotography sessions">
-          {sessions.map((session) => {
-            const thumb = pickThumb(session.data);
-            const dateLabel = formatSessionDate(session.data.sessionDate);
+        {featured && selected && (
+          <>
+            <div class="arcp-feature-image">
+              <PhotoVersions
+                subject={featured}
+                initial={selected}
+                date={featuredDate}
+                sizes="(max-width: 700px) calc(100vw - 40px), (max-width: 1050px) 40vw, min(42vw, 534px)"
+              />
+            </div>
+            <div class="arcp-feature-copy">
+              <p class="arcp-label">Featured photograph{featured.category && ` / ${featured.category}`}</p>
+              <h2>{featured.title}</h2>
+              {featured.id === 'rho-ophiuchi-cloud-complex' ? (
+                <>
+                  <p>Reflection nebulae, dark dust and stars in one of the most colourful regions of the southern sky. Imaged from suburban Queensland in July 2021.</p>
+                  {(integration || featuredSession?.lightFrames || featuredSession?.exposureSeconds) && (
+                    <dl class="arcp-measurements">
+                      {integration && <div><dt>Integration</dt><dd>{integration}</dd></div>}
+                      {featuredSession?.lightFrames && <div><dt>Light frames</dt><dd>{featuredSession.lightFrames}</dd></div>}
+                      {featuredSession?.exposureSeconds && <div><dt>Exposure</dt><dd>{featuredSession.exposureSeconds}s</dd></div>}
+                    </dl>
+                  )}
+                  <p class="arcp-label">RedCat 51 · ASI2600MC Pro</p>
+                </>
+              ) : featured.description && <p>{featured.description}</p>}
+              {featured.session ? (
+                <a class="arcp-action" href={`/astrophotography/${featured.session}/`}>Read the imaging session <Icon name="arrow" /></a>
+              ) : featured.link && <a class="arcp-action" href={featured.link}>{featured.linkLabel} <Icon name="arrow" /></a>}
+            </div>
+          </>
+        )}
+      </section>
 
-            return (
-              <a href={`/astrophotography/${session.id}`} class:list={['card', !thumb && 'card--textOnly']} aria-label={`Open session: ${session.data.title}`}>
-                {thumb ? (
-                  <div class="thumb" aria-hidden="true">
-                    {typeof thumb === 'string' ? (
-                      <img src={thumb} alt="" loading="lazy" decoding="async" />
-                    ) : (
-                      <Image
-                        src={thumb}
-                        alt=""
-                        widths={[480, 720, 960]}
-                        sizes="(max-width: 520px) 100vw, (max-width: 920px) 50vw, 33vw"
-                      />
+      <section class="arcp-archive" aria-labelledby="arcp-archive-title">
+        <h2 id="arcp-archive-title" class="arcp-section-title">The photographic archive</h2>
+        <arcp-archive>
+          <div class="arcp-archive-controls" data-controls hidden>
+            <div class="arcp-filters" role="group" aria-label="Filter photographs">
+              <button type="button" aria-pressed="true" data-filter="">All</button>
+              {categories.map((category) => <button type="button" aria-pressed="false" data-filter={category}>{category}</button>)}
+            </div>
+            <div class="arcp-views" role="group" aria-label="Archive layout">
+              <button type="button" aria-label="Grid view" title="Grid view" aria-pressed="true" data-view="grid"><Icon name="grid" /></button>
+              <button type="button" aria-label="List view" title="List view" aria-pressed="false" data-view="list"><Icon name="list" /></button>
+            </div>
+          </div>
+          <p class="sr-only" role="status" data-result></p>
+          <div class="arcp-gallery" data-gallery data-grid-sizes={gridSizes} data-list-sizes="(max-width: 390px) 88px, (max-width: 700px) 110px, 180px">
+            {subjects.map((subject) => {
+              const photo = primaryPhoto(subject);
+              const date = subject.session ? byId.get(subject.session)?.sessionDate : subject.captureDate;
+              const label = subject.id === 'iss-over-the-moon' ? 'Lunar transit' : subject.category === 'Nightscapes' ? 'Nightscape' : subject.category;
+              const href = subject.session ? `/astrophotography/${subject.session}/` : subject.link;
+              const standaloneVersions = !subject.session && subject.images.some(({ role }) => role === 'revision');
+              const supplemental = subject.session ? [] : subject.images.filter(({ role }) => ['annotation', 'context', 'sequence'].includes(role))
+                .sort((a, b) => (a.sequence ?? Infinity) - (b.sequence ?? Infinity));
+              return (
+                <article class="arcp-entry" data-category={subject.category ?? ''}>
+                  {standaloneVersions
+                    ? <PhotoVersions subject={subject} initial={photo} date={date} sizes={gridSizes} eager={false} gallery />
+                    : <Photograph subject={subject.id} photo={photo} title={subject.title} sizes={gridSizes} gallery />}
+
+                  <div class="arcp-entry-text">
+                    {(label || date || photo.label && photo.processing === 'PixInsight') && (
+                      <p class="arcp-label">
+                        {label}{label && (date || photo.processing === 'PixInsight') ? ' · ' : ''}
+                        {date ? <time datetime={new Date(date).toISOString().slice(0, 10)}>{dateLabel(date)}</time> : photo.processing === 'PixInsight' && photo.label}
+                      </p>
+                    )}
+                    <h3>{subject.title}</h3>
+                    {subject.description && <p>{subject.description}</p>}
+                    {href && <a class="arcp-action" href={href}>{subject.linkLabel ?? 'Read the imaging session'} <Icon name="arrow" /></a>}
+                    {supplemental.length > 0 && (
+                      <details class="arcp-supplemental">
+                        <summary>Additional photographs</summary>
+                        {supplemental.map((image) => (
+                          <figure>
+                            <Photograph subject={subject.id} photo={image} title={image.caption ?? subject.title} sizes={gridSizes} />
+                            <figcaption>{image.caption ?? image.alt}{image.credit && <span>{image.credit}</span>}</figcaption>
+                          </figure>
+                        ))}
+                      </details>
                     )}
                   </div>
-                ) : null}
-
-                <div class="card-body">
-                  <h2 class="card-title">{session.data.title}</h2>
-
-                  <div class="card-meta">
-                    {session.data.target ? (
-                      <span class="pill">🎯 {session.data.target}</span>
-                    ) : (
-                      <span class="pill">📷 Session</span>
-                    )}
-                    {dateLabel ? <span class="pill">🗓 {dateLabel}</span> : null}
-                  </div>
-
-                  {session.data.description ? <p class="card-desc">{session.data.description}</p> : null}
+                </article>
+              );
+            })}
+            {legacy.map(({ id, data }) => (
+              <article class="arcp-entry" data-category="">
+                {data.image && <Image src={data.image} alt={data.title} width={Math.min(data.image.width, 640)} loading="lazy" />}
+                <div class="arcp-entry-text">
+                  {data.sessionDate && <p class="arcp-label"><time datetime={data.sessionDate.toISOString().slice(0, 10)}>{dateLabel(data.sessionDate)}</time></p>}
+                  <h3>{data.title}</h3>
+                  <p>{data.description}</p>
+                  <a class="arcp-action" href={`/astrophotography/${id}/`}>Read the imaging session <Icon name="arrow" /></a>
                 </div>
-              </a>
-            );
-          })}
-        </section>
-      )}
-    </main>
+              </article>
+            ))}
+          </div>
+        </arcp-archive>
+      </section>
 
+      <section class="arcp-related" aria-labelledby="arcp-related-title">
+        <h2 id="arcp-related-title" class="arcp-section-title">Planning and processing</h2>
+        <div class="arcp-related-links">
+          <a href="/nabhastala/index.html">
+            <Icon name="scope" />
+            <div><h3>Nabhastala</h3><p>Astronomy almanacs, sky charts and observing planners.</p></div>
+            <Icon name="arrow" />
+          </a>
+          <a href="/notebook/pixinsight-deep-sky-processing-checklist/">
+            <Icon name="sliders" />
+            <div><h3>PixInsight processing checklist</h3><p>My working reference for deep-sky image processing.</p></div>
+            <Icon name="arrow" />
+          </a>
+        </div>
+      </section>
+      <p class="arcp-credit">Photography © Arcturus Photography (Prajwal Bhattaram)</p>
+    </main>
     <Footer />
+    <PhotoViewer />
   </body>
 </html>
 
-<style>
-  .almanac-link {
-    margin: 0 0 var(--space-6);
+<script>
+  class ArcpArchive extends HTMLElement {
+    connectedCallback() {
+      const controls = this.querySelector<HTMLElement>('[data-controls]')!;
+      const gallery = this.querySelector<HTMLElement>('[data-gallery]')!;
+      const result = this.querySelector<HTMLElement>('[data-result]')!;
+      const entries = [...gallery.querySelectorAll<HTMLElement>('[data-category]')];
+      const filters = [...controls.querySelectorAll<HTMLButtonElement>('[data-filter]')];
+      const views = [...controls.querySelectorAll<HTMLButtonElement>('[data-view]')];
+      controls.hidden = false;
+      for (const button of filters) {
+        button.addEventListener('click', () => {
+          for (const filter of filters) filter.setAttribute('aria-pressed', String(filter === button));
+          for (const entry of entries) entry.hidden = !!button.dataset.filter && button.dataset.filter !== entry.dataset.category;
+          const count = entries.filter((entry) => !entry.hidden).length;
+          result.textContent = `${count} ${count === 1 ? 'photograph' : 'photographs'} shown`;
+        });
+      }
+      for (const button of views) {
+        button.addEventListener('click', () => {
+          const list = button.dataset.view === 'list';
+          gallery.classList.toggle('arcp-list', list);
+          for (const view of views) view.setAttribute('aria-pressed', String(view === button));
+          for (const image of gallery.querySelectorAll<HTMLImageElement>('img[srcset]')) {
+            image.sizes = list && !image.closest('details') ? gallery.dataset.listSizes! : gallery.dataset.gridSizes!;
+          }
+        });
+      }
+    }
   }
-
-  .page-header {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
-    margin-bottom: var(--space-6);
-  }
-
-  .page-title {
-    margin: 0;
-  }
-
-  .page-lede {
-    margin: 0;
-    max-width: 75ch;
-    color: var(--text-2);
-  }
-
-  .empty {
-    padding: var(--space-6);
-  }
-
-  .empty-title {
-    margin: 0 0 0.4rem 0;
-    font-weight: 700;
-    color: var(--text);
-  }
-
-  .empty-sub {
-    margin: 0;
-    color: var(--text-2);
-    max-width: 80ch;
-  }
-
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
-    gap: var(--space-5);
-    align-items: start;
-  }
-
-  /* Responsive card span: 12 → 6 → 4 columns */
-  .card {
-    display: flex;
-    flex-direction: column;
-    align-self: start;
-    text-decoration: none;
-    color: inherit;
-    border: 1px solid var(--border);
-    border-radius: 22px;
-    overflow: hidden;
-    background:
-      linear-gradient(180deg, rgba(11, 16, 32, 0.92), rgba(7, 10, 18, 0.98));
-    box-shadow: var(--shadow-sm);
-    transition: transform 120ms ease, box-shadow 120ms ease, border-color 120ms ease;
-  }
-
-  .card--textOnly {
-    background:
-      radial-gradient(760px 220px at top left, rgba(79, 70, 229, 0.14), transparent 68%),
-      radial-gradient(620px 220px at bottom right, rgba(34, 197, 94, 0.08), transparent 72%),
-      linear-gradient(180deg, rgba(11, 16, 32, 0.92), rgba(7, 10, 18, 0.98));
-  }
-
-  :global(html[data-theme="light"]) .card {
-    background: var(--surface-raised);
-  }
-
-  .card:hover {
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-md);
-    border-color: color-mix(in srgb, var(--accent) 25%, var(--border) 75%);
-  }
-
-  .thumb {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    background: var(--surface);
-    overflow: hidden;
-  }
-
-  .thumb :global(img) {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    border-radius: 0;
-  }
-
-  .card-body {
-    padding: var(--space-5);
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
-    min-width: 0;
-  }
-
-  .card-title {
-    margin: 0;
-    font-size: 1.25rem;
-    line-height: 1.22;
-    color: var(--text);
-    text-wrap: balance;
-  }
-
-  .card-meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-  }
-
-  .card-desc {
-    margin: 0;
-    color: var(--text-2);
-  }
-
-</style>
+  customElements.define('arcp-archive', ArcpArchive);
+</script>

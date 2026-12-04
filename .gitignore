@@ -30,3 +30,10 @@ src/assets/_inbox/
 
 # private local import helpers
 scripts/import-poetry*.mjs
+
+# ArcP build derivatives, private intake records and unlicensed-for-publication artwork
+src/generated/arcp/
+.arcp/
+src/assets/branding/arcp/*.webp
+!src/assets/branding/arcp/ArcP Watermark (Black).webp
+!src/assets/branding/arcp/ArcP Watermark (White).webp

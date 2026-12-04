@@ -15,6 +15,8 @@ filters:
   - "Baader Neodymium Moon & Skyglow"
 
 totalIntegrationMinutes: 654
+lightFrames: 218
+exposureSeconds: 180
 processing:
   - "AstroPixel Processor"
   - "Photoshop"
@@ -24,7 +26,7 @@ gallery:
   - ../../assets/astrophotography/rho-ophiuchi-cloud-complex/rho-ophiuchi-cloud-complex.jpg
 ---
 
-import rigShot from '../../assets/astrophotography/rho-ophiuchi-cloud-complex/equipment-rig.jpg';
+import ContextPhoto from '../../components/arcp/ContextPhoto.astro';
 
 This is the other end of the timeline from the ISS transit.
 
@@ -46,7 +48,7 @@ There is still plenty I would tweak if I shot or processed it again now, but it 
 
 <div class="astro-split">
   <figure>
-    <img src={rigShot.src} alt="Astrophotography rig used for the Rho Ophiuchi session." />
+    <ContextPhoto subject="rho-ophiuchi-cloud-complex" revision="equipment" />
     <figcaption>The rig had become a real system by this point, not just a camera pointed skyward on a hopeful evening.</figcaption>
   </figure>
 

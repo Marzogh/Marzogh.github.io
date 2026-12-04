@@ -49,7 +49,7 @@ The `blog` collection is presented publicly as the Notebook. Routes and page-spe
 
 ## Site-specific tooling
 
-The `scripts/` directory contains site-specific import and validation utilities, including education resource import, astronomy almanac import, astronomy manifest validation and sitemap validation.
+The `scripts/` directory contains site-specific import and validation utilities, including education resource import, astronomy almanac import, astronomy manifest validation and sitemap validation. The [photograph intake guide](docs/astrophotography-intake.md) covers adding new ArcP photographs and processing revisions.
 
 ## Design
 

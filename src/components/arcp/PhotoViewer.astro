@@ -1,0 +1,23 @@
+---
+import Icon from './Icon.astro';
+---
+
+<arcp-viewer>
+  <dialog class="arcp-viewer" aria-labelledby="arcp-viewer-title">
+    <header class="arcp-viewer-bar">
+      <h2 id="arcp-viewer-title">Photograph</h2>
+      <div class="arcp-viewer-tools" role="group" aria-label="Photograph controls">
+        <button type="button" data-command="out" aria-label="Zoom out" title="Zoom out"><Icon name="minus" /></button>
+        <button type="button" data-command="fit" aria-label="Fit to window" title="Fit to window"><Icon name="enlarge" /></button>
+        <button type="button" data-command="in" aria-label="Zoom in" title="Zoom in"><Icon name="plus" /></button>
+        <button type="button" data-command="close" aria-label="Close photograph" title="Close photograph" autofocus><Icon name="close" /></button>
+      </div>
+    </header>
+    <div class="arcp-viewer-viewport" role="region" tabindex="0" aria-label="Photograph viewport">
+      <div class="arcp-viewer-plane"><img alt="" draggable="false" /></div>
+    </div>
+    <p class="arcp-viewer-status" role="status">Fit to window</p>
+  </dialog>
+</arcp-viewer>
+
+<script src="../../scripts/arcp-viewer.ts"></script>

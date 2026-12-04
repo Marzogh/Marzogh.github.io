@@ -1,0 +1,12 @@
+---
+import { publishedSubjects } from '../../data/arcp/photographs';
+import Photograph from './Photograph.astro';
+
+interface Props { subject: string; revision: string }
+const { subject, revision } = Astro.props;
+const record = publishedSubjects.find(({ id }) => id === subject);
+const photo = record?.images.find(({ id }) => id === revision);
+if (!record || !photo) throw new Error(`Unknown context photograph: ${subject}/${revision}`);
+---
+
+<Photograph subject={subject} photo={photo} title={photo.alt} sizes="(max-width: 550px) 90vw, (max-width: 900px) 50vw, 440px" />

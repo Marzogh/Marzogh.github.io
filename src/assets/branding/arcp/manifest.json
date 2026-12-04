@@ -1,0 +1,52 @@
+[
+  {
+    "filename": "ArcP Watermark (Black).webp",
+    "sha256": "a09c35a12b2a8263f9ef17d9a29867fab830a40dc3ffb5ff840285d77723122f",
+    "use": "Light masthead"
+  },
+  {
+    "filename": "ArcP Watermark (White).webp",
+    "sha256": "d261e0533e49db550922808d363e43c7d67e1f53e377772819039ab3491ff4fe",
+    "use": "Dark masthead"
+  },
+  {
+    "filename": "Arcturus Photography (Silver) - Card.webp",
+    "sha256": "bf5c21a9d326ae67a4be17692df5e28e50785a8dc36467731c003f63c9e9e8f6",
+    "use": "Private historical card with legacy contact details"
+  },
+  {
+    "filename": "Arcturus-Photography-(Copper).webp",
+    "sha256": "59c6878e424c67a936e005bd7fd6caf80eb4387d45c7972377848d48dce1ae4d",
+    "use": "Archive artwork"
+  },
+  {
+    "filename": "Arcturus-Photography-(Logo-Copper on Copper).webp",
+    "sha256": "533dd0ab35f12824b977a548ee168f42217c632502d9617f6edd05cf54db7a3c",
+    "use": "Archive artwork"
+  },
+  {
+    "filename": "Arcturus-Photography-(Logo-Film-Copper).webp",
+    "sha256": "e7ab9ea18734ed5378038e70bf2a24a6e7c312e0bca8d97fb605851f0e1f65e1",
+    "use": "Archive artwork"
+  },
+  {
+    "filename": "Arcturus-Photography-(Logo-Film-Silver).webp",
+    "sha256": "2fb0a2b7ec8bedb7de692e382d15028319feefb00bdb6631139db74f4f3cc546",
+    "use": "Archive artwork"
+  },
+  {
+    "filename": "Arcturus-Photography-(Logo-Silver on Copper).jpg.webp",
+    "sha256": "b149b6152582569e1ff92264dcfa1b64cdee2eb45a562974438a3612cc19de2f",
+    "use": "Archive artwork"
+  },
+  {
+    "filename": "Arcturus-Photography-(Silver)-[Facebook-Cover].webp",
+    "sha256": "f7ac618d67132ecd31bbb5dd55d8eef066c29b5853f91253383ba91f865c8222",
+    "use": "Historical cover, review before publication"
+  },
+  {
+    "filename": "Arcturus-Photography-(Silver).webp",
+    "sha256": "76878a77e995a19e37b0f5ee1382f29fc3c8ae18a09a0618c2b0cefaeca0fe89",
+    "use": "Archive artwork"
+  }
+]

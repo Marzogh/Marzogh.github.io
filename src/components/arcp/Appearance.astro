@@ -1,0 +1,10 @@
+---
+// Apply the shared preference before painting these routes.
+---
+
+<script is:inline>
+  try {
+    const mode = localStorage.getItem('theme');
+    if (mode === 'light' || mode === 'dark') document.documentElement.dataset.theme = mode;
+  } catch {}
+</script>

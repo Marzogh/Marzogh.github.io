@@ -14,9 +14,11 @@
     "astro": "astro",
     "astronomy:import": "node scripts/import-astro-almanac.mjs",
     "astronomy:import:bundles": "node scripts/import-astro-bundles.mjs",
-    "astronomy:validate": "node scripts/validate-astronomy-manifest.mjs"
+    "astronomy:validate": "node scripts/validate-astronomy-manifest.mjs",
+    "photography:intake": "node scripts/arcp/intake.mjs"
   },
   "dependencies": {
+    "@astrojs/markdown-remark": "6.3.10",
     "@astrojs/mdx": "^4.3.13",
     "@astrojs/react": "^4.4.2",
     "@astrojs/rss": "^4.0.15",
@@ -24,7 +26,7 @@
     "astro": "^5.17.1",
     "react": "^19.2.4",
     "react-dom": "^19.2.4",
-    "sharp": "^0.34.3",
+    "sharp": "0.34.5",
     "shiki": "^3.23.0"
   }
 }

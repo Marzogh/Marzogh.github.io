@@ -113,7 +113,7 @@ const staticLinks = [
         <h2>Astrophotography</h2>
         <ul>
           {astrophotography.sort(byTitle).map((entry) => (
-            <li><a href={`/astrophotography/${entry.slug}/`}>{entry.data.title}</a></li>
+            <li><a href={`/astrophotography/${entry.id}/`}>{entry.data.title}</a></li>
           ))}
         </ul>
       </section>

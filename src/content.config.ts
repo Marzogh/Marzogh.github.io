@@ -184,6 +184,8 @@ const astrophotography = defineCollection({
       mount: z.string().optional(),
       filters: z.array(z.string()).default([]),
       totalIntegrationMinutes: z.number().optional(),
+      lightFrames: z.number().int().positive().optional(),
+      exposureSeconds: z.number().positive().optional(),
       processing: z.array(z.string()).default([]),
       headerStyle: z.enum(['panel', 'plain']).optional(),
 
