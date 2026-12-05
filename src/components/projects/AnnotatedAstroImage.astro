@@ -13,9 +13,10 @@ interface Props {
   alt: string;
   caption: string;
   annotations: Annotation[];
+  imageAttributes?: { width: number; height: number; srcset: string; sizes: string };
 }
 
-const { src, alt, caption, annotations } = Astro.props;
+const { src, alt, caption, annotations, imageAttributes } = Astro.props;
 ---
 
 <figure class="annotated-astro" data-annotated-astro>
@@ -25,7 +26,7 @@ const { src, alt, caption, annotations } = Astro.props;
   </div>
 
   <div class="annotated-astro__frame">
-    <img src={src} alt={alt} loading="lazy" decoding="async" />
+    <img src={src} alt={alt} loading="lazy" decoding="async" {...imageAttributes} />
     <ol class="annotated-astro__overlay" data-annotation-overlay aria-label="Objects identified in this image">
       {annotations.map((annotation, index) => (
         <li

@@ -32,13 +32,13 @@ const acquisition = [
   { label: 'Date', value: data.sessionDate && dateLabel(data.sessionDate), time: data.sessionDate?.toISOString().slice(0, 10) },
   { label: 'Location', value: data.location },
   { label: 'Camera', value: data.camera },
-  { label: 'Lens / telescope', value: data.lensOrTelescope },
-  { label: 'Support', value: data.mount },
+  { label: 'Telescope or lens', value: data.lensOrTelescope },
+  { label: 'Mount or tripod', value: data.mount },
   { label: 'Light frames', value: data.lightFrames?.toString(), numeric: true },
-  { label: 'Exposure', value: data.exposureSeconds && `${data.exposureSeconds}s`, numeric: true },
-  { label: 'Integration', value: integration, numeric: true },
+  { label: 'Exposure', value: data.exposureSeconds && `${data.exposureSeconds} s`, numeric: true },
+  { label: 'Total integration', value: integration, numeric: true },
   { label: 'Filters', value: data.filters.join(' · ') },
-  { label: 'Workflow', value: data.processing.join(' · ') },
+  { label: entry.id === 'rho-ophiuchi-cloud-complex' ? 'Original processing' : 'Capture and processing', value: data.processing.join(' · ') },
 ].filter(({ value }) => value);
 const sequence = subject?.images.filter(({ sequence }) => sequence !== undefined).sort((a, b) => a.sequence! - b.sequence!) ?? [];
 const additional = subjects.flatMap((item, index) => item.images
@@ -79,7 +79,7 @@ const legacyGallery = subject ? [] : data.gallery?.filter((image) => image.src !
           )}
         </header>
 
-        <div class="arcp-session-details">
+        <div class:list={['arcp-session-details', !acquisition.length && 'arcp-session-details--no-acquisition']}>
           {!!acquisition.length && (
             <section class="arcp-acquisition" aria-labelledby="arcp-acquisition-title">
               <h2 id="arcp-acquisition-title">Acquisition</h2>

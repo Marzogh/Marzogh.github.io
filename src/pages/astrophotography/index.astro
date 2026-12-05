@@ -33,7 +33,7 @@ const gridSizes = '(max-width: 390px) calc(100vw - 40px), (max-width: 700px) 43v
     <Appearance />
     <BaseHead
       title="Astrophotography | Chips’nCode"
-      description="Photographs of the night sky, the stories behind them, and notes on how they were made."
+      description="My photographs of the night sky, the objects in them and how I photographed them."
       image={featured && selected ? socialImage(featured, selected.id) : undefined}
     />
   </head>
@@ -49,7 +49,7 @@ const gridSizes = '(max-width: 390px) calc(100vw - 40px), (max-width: 700px) 43v
             <img class="arcp-mark-light" src={lightWordmark} width="2048" height="286" alt="Arcturus Photography" loading="lazy" decoding="async" />
             <img class="arcp-mark-dark" src={darkWordmark} width="2048" height="286" alt="Arcturus Photography" loading="lazy" decoding="async" />
           </div>
-          <p>Photographs of the night sky, the stories behind them, and notes on how they were made.</p>
+          <p>A collection of my photographs of the night sky, with a little about the objects themselves and how I photographed them.</p>
         </div>
         {featured && selected && (
           <>
@@ -66,19 +66,19 @@ const gridSizes = '(max-width: 390px) calc(100vw - 40px), (max-width: 700px) 43v
               <h2>{featured.title}</h2>
               {featured.id === 'rho-ophiuchi-cloud-complex' ? (
                 <>
-                  <p>Reflection nebulae, dark dust and stars in one of the most colourful regions of the southern sky. Imaged from suburban Queensland in July 2021.</p>
+                  <p>Nearly eleven hours of exposure on the colourful reflection nebulae and extensive dust clouds around Rho Ophiuchi, photographed from suburban Brisbane in July 2021 and subsequently reprocessed in PixInsight.</p>
                   {(integration || featuredSession?.lightFrames || featuredSession?.exposureSeconds) && (
                     <dl class="arcp-measurements">
-                      {integration && <div><dt>Integration</dt><dd>{integration}</dd></div>}
+                      {integration && <div><dt>Total integration</dt><dd>{integration}</dd></div>}
                       {featuredSession?.lightFrames && <div><dt>Light frames</dt><dd>{featuredSession.lightFrames}</dd></div>}
-                      {featuredSession?.exposureSeconds && <div><dt>Exposure</dt><dd>{featuredSession.exposureSeconds}s</dd></div>}
+                      {featuredSession?.exposureSeconds && <div><dt>Exposure</dt><dd>{featuredSession.exposureSeconds} s</dd></div>}
                     </dl>
                   )}
                   <p class="arcp-label">RedCat 51 · ASI2600MC Pro</p>
                 </>
               ) : featured.description && <p>{featured.description}</p>}
               {featured.session ? (
-                <a class="arcp-action" href={`/astrophotography/${featured.session}/`}>Read the imaging session <Icon name="arrow" /></a>
+                <a class="arcp-action" href={`/astrophotography/${featured.session}/`} aria-label={`Read more about ${featured.title}`}>Read more <Icon name="arrow" /></a>
               ) : featured.link && <a class="arcp-action" href={featured.link}>{featured.linkLabel} <Icon name="arrow" /></a>}
             </div>
           </>
@@ -86,7 +86,7 @@ const gridSizes = '(max-width: 390px) calc(100vw - 40px), (max-width: 700px) 43v
       </section>
 
       <section class="arcp-archive" aria-labelledby="arcp-archive-title">
-        <h2 id="arcp-archive-title" class="arcp-section-title">The photographic archive</h2>
+        <h2 id="arcp-archive-title" class="arcp-section-title">Photographic archive</h2>
         <arcp-archive>
           <div class="arcp-archive-controls" data-controls hidden>
             <div class="arcp-filters" role="group" aria-label="Filter photographs">
@@ -123,7 +123,7 @@ const gridSizes = '(max-width: 390px) calc(100vw - 40px), (max-width: 700px) 43v
                     )}
                     <h3>{subject.title}</h3>
                     {subject.description && <p>{subject.description}</p>}
-                    {href && <a class="arcp-action" href={href}>{subject.linkLabel ?? 'Read the imaging session'} <Icon name="arrow" /></a>}
+                    {href && <a class="arcp-action" href={href} aria-label={subject.linkLabel ? undefined : `Read more about ${subject.title}`}>{subject.linkLabel ?? 'Read more'} <Icon name="arrow" /></a>}
                     {supplemental.length > 0 && (
                       <details class="arcp-supplemental">
                         <summary>Additional photographs</summary>
@@ -146,7 +146,7 @@ const gridSizes = '(max-width: 390px) calc(100vw - 40px), (max-width: 700px) 43v
                   {data.sessionDate && <p class="arcp-label"><time datetime={data.sessionDate.toISOString().slice(0, 10)}>{dateLabel(data.sessionDate)}</time></p>}
                   <h3>{data.title}</h3>
                   <p>{data.description}</p>
-                  <a class="arcp-action" href={`/astrophotography/${id}/`}>Read the imaging session <Icon name="arrow" /></a>
+                  <a class="arcp-action" href={`/astrophotography/${id}/`} aria-label={`Read more about ${data.title}`}>Read more <Icon name="arrow" /></a>
                 </div>
               </article>
             ))}

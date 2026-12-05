@@ -33,7 +33,7 @@ It is really just my own working checklist, built so I can come back to a datase
 
 ## The images behind the workflow
 
-These are two of the older datasets I returned to while putting the checklist together. Reprocessing them made the value of a written workflow fairly obvious: both fields contain faint extended structure, dense star fields, strong colour relationships and bright features that make it easy to see when a processing decision has helped—or when it has gone too far.
+These are two of the older datasets I returned to while putting the checklist together. Reprocessing them made the value of a written workflow fairly obvious: both fields contain faint extended structure, dense star fields, strong colour relationships and bright features that make it fairly easy to see whether I have improved the image or taken the processing too far.
 
 <div className="project-media-pair project-media-pair--workflow-results">
   <AnnotatedAstroImage
@@ -49,7 +49,7 @@ These are two of the older datasets I returned to while putting the checklist to
   <AnnotatedAstroImage
     src="/images/projects/pixinsight-deep-sky-processing-checklist/rho-ophiuchi-reprocessed.jpg"
     alt="Reprocessed Rho Ophiuchi cloud complex showing reflection nebulosity, dark dust and colourful stars."
-    caption="Rho Ophiuchi revisited: a useful test of colour, gradients, bright stars and faint dust."
+    caption="Rho Ophiuchi after reprocessing in PixInsight."
     annotations={[
       { label: 'Messier 4', detail: 'Globular cluster · NGC 6121', x: 36, y: 14, align: 'west', kind: 'cluster' },
       { label: 'Antares', detail: 'α Scorpii · yellow IC 4606 glow', x: 72, y: 16.5, align: 'east', kind: 'star' },
@@ -65,6 +65,8 @@ These are two of the older datasets I returned to while putting the checklist to
   Field identifications checked against reference imagery from [NASA for Rho Ophiuchi](https://science.nasa.gov/image-article/apod-2009-july-8-the-dark-river-to-antares/), [ESO for NGC 6188 and NGC 6193](https://www.eso.org/public/news/eso1510/) and [NASA for NGC 6188 and NGC 6164](https://apod.nasa.gov/apod/ap160330.html).
 </small>
 
+For the photographs themselves, see [NGC 6188 & the Dragon’s Egg](/astrophotography/ngc-6188/) and [Rho Ophiuchi Cloud Complex](/astrophotography/rho-ophiuchi-cloud-complex/).
+
 ## How the checklist is organised
 
 The eighteen stages form six broad phases:
@@ -78,7 +80,7 @@ The eighteen stages form six broad phases:
 
 The compact navigator at the top jumps directly to any stage. Sections can be expanded or collapsed together, which makes the same page usable as either a sequential walkthrough or a quick reference during a familiar run.
 
-## Decisions, not magic numbers
+## Evaluating the data
 
 Numerical values appear where a useful starting point makes a control easier to understand, but they are deliberately labelled as references or examples. The checklist favours relative and visual tests over universal thresholds.
 
@@ -99,7 +101,7 @@ The saved state is versioned. If the checklist structure changes substantially l
   <figcaption>The checklist keeps the sequence, decisions and acceptance tests together without needing a server-side account.</figcaption>
 </figure>
 
-## What it deliberately leaves open
+## Scope and limitations
 
 This version is scoped to broadband OSC data in PixInsight 1.9.4. It names the tools and workflow branches I wanted available in that environment, including third-party restoration, denoising and star-removal processes, but it does not claim that every target requires every optional pass.
 

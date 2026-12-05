@@ -37,6 +37,7 @@ body.arcp {
   --arcp-show-light: none;
   --arcp-show-dark: block;
   color-scheme: dark;
+  background: var(--paper);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -57,7 +58,7 @@ body.arcp {
 html:has(body.arcp) { scroll-padding-top: 8rem; }
 body.arcp .main-nav { scroll-behavior: auto; }
 
-.arcp :is(a, button, [tabindex]):focus-visible {
+.arcp :is(a, button, summary, [tabindex]):focus-visible {
   outline: 2px solid var(--arcp-focus);
   outline-offset: 3px;
 }
@@ -285,6 +286,8 @@ body.arcp .main-nav { scroll-behavior: auto; }
   align-items: start;
   padding-block: clamp(32px, 6vw, 72px);
 }
+.arcp-session-details--no-acquisition { grid-template-columns: minmax(0, 1fr); }
+.arcp-session-details--no-acquisition .arcp-prose { margin-inline: auto; width: 100%; }
 .arcp-acquisition h2 { font-size: 1.45rem; }
 .arcp-acquisition dl > div {
   display: grid;
@@ -309,6 +312,41 @@ body.arcp .main-nav { scroll-behavior: auto; }
   margin-block: 30px;
 }
 .arcp .arcp-prose figure { margin: 0; }
+.arcp .arcp-prose > figure { margin-block: 1.5rem; }
+.arcp .arcp-prose > details { margin-block: 1.5rem; }
+.arcp .arcp-prose > details > summary { cursor: pointer; min-height: 44px; padding-block: .5rem; }
+.arcp .arcp-prose > details[open] > summary { margin-bottom: .75rem; }
+.arcp .arcp-prose .annotated-astro { --arcp-marker-size: 1.35rem; }
+.arcp .arcp-prose .annotated-astro__marker {
+  margin: 0;
+  translate: calc(var(--arcp-marker-size) / -2) -50%;
+  filter: none;
+}
+.arcp .arcp-prose .annotated-astro__marker--west { translate: calc(var(--arcp-marker-size) / 2) -50%; }
+.arcp .arcp-prose .annotated-astro__dot { width: var(--arcp-marker-size); height: var(--arcp-marker-size); }
+.arcp .arcp-prose :is(.annotated-astro__dot, .annotated-astro__label) { background: #101010; }
+.arcp .arcp-prose .annotated-astro__toolbar {
+  background: var(--paper);
+  border-color: var(--border-2);
+  font-family: var(--font-sans);
+  font-size: .85rem;
+  letter-spacing: normal;
+  text-transform: none;
+}
+.arcp .arcp-prose .annotated-astro__toolbar button { min-height: 44px; color: var(--text); border-color: var(--accent); }
+.arcp .arcp-prose .annotated-astro:not([data-ready]) [data-annotation-toggle] { display: none; }
+.arcp .arcp-prose .annotated-astro__key li > span { color: var(--accent); border-color: var(--border-2); }
+.arcp .arcp-prose .annotated-astro__key strong { font-size: .9rem; }
+.arcp .arcp-prose .annotated-astro__key small { font-size: .8rem; }
+
+@container (max-width: 510px) {
+  .arcp .arcp-prose .annotated-astro__label { display: none; }
+}
+
+@media (max-width: 480px) {
+  .arcp .arcp-prose .annotated-astro { --arcp-marker-size: 1.15rem; }
+}
+
 .arcp .arcp-prose figcaption { font-size: .85rem; color: var(--text-2); }
 .arcp .arcp-prose .astro-note { padding-top: 10px; border-top: 1px solid var(--border-2); }
 .arcp-session-gallery { margin: 0 0 clamp(36px, 6vw, 72px); }
@@ -392,6 +430,7 @@ body.arcp .main-nav { scroll-behavior: auto; }
 
 @media (prefers-reduced-motion: reduce) {
   .arcp * { scroll-behavior: auto !important; }
+  .arcp .arcp-prose .annotated-astro__overlay { transition: none; }
 }
 
 @media (forced-colors: active) {

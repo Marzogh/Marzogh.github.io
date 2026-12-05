@@ -3,9 +3,7 @@
     "id": "ngc-6188",
     "title": "NGC 6188 & the Dragon’s Egg",
     "category": "Deep sky",
-    "description": "The Fighting Dragons of Ara and the surrounding field, revisited in PixInsight.",
-    "link": "/notebook/pixinsight-deep-sky-processing-checklist/",
-    "linkLabel": "Processing notes",
+    "description": "The emission nebula NGC 6188, the young cluster NGC 6193 and the Dragon’s Egg in Ara.",
     "images": [
       {
         "id": "pixinsight",
@@ -16,17 +14,16 @@
         "processing": "PixInsight",
         "assumeSrgb": true
       }
-    ]
+    ],
+    "session": "ngc-6188"
   },
   {
     "id": "milky-way-kgari",
     "title": "The Milky Way above K’gari",
     "category": "Nightscapes",
-    "description": "An all-sky view above Dili Village, on K’gari / Fraser Island.",
+    "description": "An all-sky photograph of the Milky Way above Dili Village, K’gari (Fraser Island).",
     "captureDate": "2018-07-13",
     "location": "Dili Village, K’gari / Fraser Island",
-    "link": "/projects/nabhastala/",
-    "linkLabel": "View in Nabhastala",
     "images": [
       {
         "id": "original",
@@ -35,13 +32,14 @@
         "role": "primary",
         "assumeSrgb": true
       }
-    ]
+    ],
+    "session": "milky-way-kgari"
   },
   {
     "id": "iss-over-the-moon",
     "title": "ISS Over the Moon",
     "category": "Events",
-    "description": "My first astrophotography session, with a Nikon D90 and a borrowed 400mm lens.",
+    "description": "My first serious attempt at astrophotography, with a Nikon D90 and a borrowed 400 mm lens.",
     "session": "iss-over-the-moon",
     "social": "transit",
     "images": [
@@ -91,7 +89,7 @@
     "id": "rho-ophiuchi-cloud-complex",
     "title": "Rho Ophiuchi Cloud Complex",
     "category": "Deep sky",
-    "description": "218 three-minute exposures with the RedCat 51 and ASI2600MC Pro.",
+    "description": "Colourful nebulae and dark dust, photographed from suburban Brisbane over nearly eleven hours.",
     "session": "rho-ophiuchi-cloud-complex",
     "feature": "pixinsight",
     "social": "original",
@@ -118,7 +116,8 @@
         "id": "equipment",
         "source": "src/assets/astrophotography/rho-ophiuchi-cloud-complex/equipment-rig.jpg",
         "alt": "Astrophotography rig used for the Rho Ophiuchi session.",
-        "role": "context"
+        "role": "context",
+        "caption": "The William Optics RedCat 51 and ASI2600MC Pro on my Celestron AVX."
       }
     ]
   }

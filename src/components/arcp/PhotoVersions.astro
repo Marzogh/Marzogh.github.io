@@ -14,7 +14,7 @@ interface Props {
 
 const { subject, initial, date, sizes, eager = true, gallery = false } = Astro.props;
 const versions = [initial, ...subject.images.filter((photo) => photo.id !== initial.id && ['primary', 'revision'].includes(photo.role))];
-const captions = (photo: Photo) => [date && dateLabel(date), photo.role === 'revision' && photo.processing ? `${photo.processing} reprocessing` : photo.caption ?? photo.label, photo.processedDate && `Processed ${dateLabel(photo.processedDate)}`].filter(Boolean);
+const captions = (photo: Photo) => [date && `Captured ${dateLabel(date)}`, (photo.role === 'revision' || photo.label === 'Reprocessed') && photo.processing ? `${photo.processing} reprocessing` : photo.caption ?? photo.label, photo.processedDate && `Processed ${dateLabel(photo.processedDate)}`].filter(Boolean);
 ---
 
 <arcp-versions>

@@ -1,0 +1,36 @@
+---
+import AnnotatedAstroImage from '../projects/AnnotatedAstroImage.astro';
+import { assetsFor, publishedSubjects } from '../../data/arcp/photographs';
+
+interface Props { subject: 'ngc-6188' | 'rho-ophiuchi-cloud-complex' }
+const { subject } = Astro.props;
+const record = publishedSubjects.find((item) => item.id === subject);
+const photo = record?.images.find((item) => item.id === 'pixinsight');
+if (!record || !photo) throw new Error(`Missing annotated field: ${subject}`);
+const variants = assetsFor(subject, photo.id).filter(({ purpose, width, height }) => purpose === 'display' && Math.max(width, height) <= 1280);
+const selected = variants.at(-1);
+if (!selected) throw new Error(`Missing display derivative for field: ${subject}`);
+const imageAttributes = {
+  width: selected.width,
+  height: selected.height,
+  srcset: variants.map(({ url, width }) => `${url} ${width}w`).join(', '),
+  sizes: 'auto, (max-width: 700px) 90vw, 620px',
+};
+// Coordinates and identifications are copied from the existing PixInsight notebook article.
+// They describe the exact PixInsight export, not the original Rho Ophiuchi image.
+const ngc = [
+  { label: 'NGC 6193', detail: 'Young open cluster', x: 40, y: 8.5, align: 'east', kind: 'cluster' },
+  { label: 'NGC 6188', detail: 'Rim Nebula · Fighting Dragons of Ara', x: 55, y: 25, align: 'west', kind: 'nebula' },
+  { label: 'NGC 6164/6165', detail: 'Dragon’s Egg · around HD 148937', x: 80, y: 84, align: 'west', kind: 'nebula' },
+] as const;
+const rho = [
+  { label: 'Messier 4', detail: 'Globular cluster · NGC 6121', x: 36, y: 14, align: 'west', kind: 'cluster' },
+  { label: 'Antares', detail: 'α Scorpii · yellow IC 4606 glow', x: 72, y: 16.5, align: 'east', kind: 'star' },
+  { label: 'Sh2-9', detail: 'Emission around Sigma Scorpii', x: 20, y: 31, align: 'east', kind: 'nebula' },
+  { label: 'IC 4605', detail: 'Reflection nebula near 22 Scorpii', x: 76, y: 41, align: 'west', kind: 'nebula' },
+  { label: 'IC 4603', detail: 'Reflection nebula and dark dust', x: 46, y: 53, align: 'east', kind: 'nebula' },
+  { label: 'IC 4604', detail: 'Rho Ophiuchi reflection nebula', x: 45, y: 72, align: 'east', kind: 'nebula' },
+] as const;
+const annotations = [...(subject === 'ngc-6188' ? ngc : rho)];
+---
+<AnnotatedAstroImage src={selected.url} alt={photo.alt} caption="Field identifications on the PixInsight edition." annotations={annotations} imageAttributes={imageAttributes} />
