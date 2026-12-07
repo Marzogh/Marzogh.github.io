@@ -37,7 +37,7 @@ SPIMemory started in the Arduino world and still follows that model, but the ran
 
 I would not, however, treat a broad statement like that as a guarantee that every possible board and memory combination behaves identically. The exact device matters, as does the architecture and sometimes the particular SPI implementation underneath it, which is why the documentation maintains a proper compatibility matrix rather than trying to compress all of that into a sentence here.
 
-The same applies to Flash and FRAM support. They share enough of the surrounding interface for it to make sense to support them in the same library, but their behaviour is not identical and the documentation keeps those distinctions visible. If I were checking whether SPIMemory supports a particular chip or board before designing it into something, the **[compatibility documentation](https://chipsncode.com/SPIMemory/compatibility/)** is where I’d recommend looking rather than relying on a general list on this page.
+The same applies to Flash and FRAM support. They share enough of the surrounding interface for it to make sense to support them in the same library, but their behaviour is not identical and the documentation keeps those distinctions visible. If I were checking whether SPIMemory supports a particular chip or board before designing it into something, the **[compatibility documentation](https://chipsncode.com/SPIMemory/guide/compatibility/)** is where I’d recommend looking rather than relying on a general list on this page.
 
 ## Using the library
 

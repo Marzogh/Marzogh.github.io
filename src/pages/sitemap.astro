@@ -22,7 +22,6 @@ const staticLinks = [
   { href: '/', label: 'Home' },
   { href: '/about/', label: 'About' },
   { href: '/notebook/', label: 'Notebook' },
-  { href: '/blog/', label: 'Blog Index' },
   { href: '/projects/', label: 'Projects Index' },
   { href: '/tools/', label: 'Tools Index' },
   { href: '/docs/', label: 'Docs Index' },
@@ -63,7 +62,7 @@ const staticLinks = [
         <h2>Notebook Posts</h2>
         <ul>
           {blog.sort(byTitle).map((entry) => (
-            <li><a href={`/notebook/${entry.slug}/`}>{entry.data.title}</a></li>
+            <li><a href={`/notebook/${entry.id}/`}>{entry.data.title}</a></li>
           ))}
         </ul>
       </section>
@@ -72,7 +71,7 @@ const staticLinks = [
         <h2>Projects</h2>
         <ul>
           {projects.sort(byTitle).map((entry) => (
-            <li><a href={`/projects/${entry.slug}/`}>{entry.data.title}</a></li>
+            <li><a href={`/projects/${entry.id}/`}>{entry.data.title}</a></li>
           ))}
         </ul>
       </section>
@@ -81,7 +80,7 @@ const staticLinks = [
         <h2>Tools</h2>
         <ul>
           {tools.sort(byTitle).map((entry) => (
-            <li><a href={`/tools/${entry.slug}/`}>{entry.data.title}</a></li>
+            <li><a href={`/tools/${entry.id}/`}>{entry.data.title}</a></li>
           ))}
         </ul>
       </section>
@@ -90,7 +89,7 @@ const staticLinks = [
         <h2>Docs</h2>
         <ul>
           {docs.sort(byTitle).map((entry) => (
-            <li><a href={`/docs/${entry.slug}/`}>{entry.data.title}</a></li>
+            <li><a href={`/docs/${entry.id}/`}>{entry.data.title}</a></li>
           ))}
         </ul>
       </section>
